@@ -1,9 +1,15 @@
 import { NextResponse } from "next/server";
+import { getClientIp, isAllowedOrigin, limitRequest } from "../../../lib/api-guard";
 
 export const runtime = "nodejs";
 
 const RECIPIENTS = ["victorlee@vigordigital.org", "info@vigordigital.org"];
-const FROM = process.env.CONTACT_FROM || "Vigor Website <onboarding@resend.dev>";
+// Default must be a Resend-verified domain sender — the resend.dev sandbox
+// address only delivers to the account owner.
+const FROM = process.env.CONTACT_FROM || "Vigor Website <no-reply@thevigor.co>";
+// If FROM's domain isn't verified in Resend yet, fall back to the sandbox
+// sender (delivers to the account owner only) rather than losing the lead.
+const SANDBOX_FROM = "Vigor Website <onboarding@resend.dev>";
 
 const escape = (s: string) =>
   String(s ?? "")
@@ -14,11 +20,28 @@ const escape = (s: string) =>
     .replace(/'/g, "&#39;");
 
 export async function POST(request: Request) {
+  if (!isAllowedOrigin(request)) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
+  if (!limitRequest(request, "contact", 5, 10 * 60 * 1000)) {
+    return NextResponse.json(
+      { error: "Too many requests — please try again in a few minutes" },
+      { status: 429 },
+    );
+  }
+
   let payload: Record<string, string>;
   try {
     payload = await request.json();
   } catch {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
+  }
+
+  // Honeypot: humans never see this field; bots fill it. Pretend success,
+  // and log the hit so false positives are observable.
+  if ((payload.contact_window || "").trim()) {
+    console.warn("[contact] honeypot hit", getClientIp(request));
+    return NextResponse.json({ ok: true });
   }
 
   const app = (payload.app || "").trim();
@@ -62,21 +85,35 @@ Budget: ${budget}
 Timeline: ${timeline}
 ${message ? `\nMessage:\n${message}\n` : ""}`;
 
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from: FROM,
-      to: RECIPIENTS,
-      reply_to: email,
-      subject,
-      html,
-      text,
-    }),
-  });
+  // Never lose the lead: if the configured sender is rejected (e.g. domain
+  // not verified in Resend), retry via the sandbox sender.
+  const send = (from: string) =>
+    fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from,
+        to: RECIPIENTS,
+        reply_to: email,
+        subject,
+        html,
+        text,
+      }),
+    });
+
+  let res = await send(FROM);
+  if (!res.ok && FROM !== SANDBOX_FROM) {
+    const detail = await res.text().catch(() => "");
+    console.error(
+      "[contact] send failed with configured sender — retrying via sandbox. Verify the domain in Resend or set CONTACT_FROM.",
+      res.status,
+      detail,
+    );
+    res = await send(SANDBOX_FROM);
+  }
 
   if (!res.ok) {
     const detail = await res.text().catch(() => "");

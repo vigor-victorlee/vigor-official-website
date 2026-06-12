@@ -42,6 +42,7 @@ export default function PopupCTA() {
     const budget = (data.get("budget") as string) || "";
     const timeline = (data.get("timeline") as string) || "";
     const email = (data.get("email") as string) || "";
+    const contactWindow = (data.get("contact_window") as string) || "";
     if (!app || !budget || !timeline || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setErrorMsg("Please fill in all fields with a valid email.");
       return;
@@ -52,7 +53,7 @@ export default function PopupCTA() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ app, budget, timeline, email }),
+        body: JSON.stringify({ app, budget, timeline, email, contact_window: contactWindow }),
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
@@ -167,6 +168,10 @@ export default function PopupCTA() {
                   <div className="pc-field">
                     <label htmlFor="pc-email">Work email</label>
                     <input id="pc-email" name="email" type="email" required placeholder="you@company.com" />
+                  </div>
+                  <div className="hp-field" aria-hidden="true">
+                    <label htmlFor="pc-contact-window">Leave this field empty</label>
+                    <input id="pc-contact-window" name="contact_window" type="text" tabIndex={-1} autoComplete="off" />
                   </div>
                   {errorMsg ? (
                     <div className="pc-error" role="alert" style={{ color: "#ff8585", fontSize: 13, marginTop: 8 }}>

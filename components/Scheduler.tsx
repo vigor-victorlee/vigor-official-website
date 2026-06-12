@@ -51,6 +51,12 @@ function fmtDay(d: Date) {
   return `${DOW_SHORT[d.getDay()]} ${d.getDate()} ${MONTHS_SHORT[d.getMonth()]}`;
 }
 
+// Local-date ISO string. toISOString() converts to UTC first, which shifts
+// the date back a day for UTC+ users (Malaysia is UTC+8).
+function fmtISODate(d: Date) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
 export type Slot = { dateISO: string; time: string };
 
 type Props = {
@@ -64,7 +70,7 @@ export default function Scheduler({ selected, onSelect }: Props) {
   const stripRef = useRef<HTMLDivElement | null>(null);
 
   const activeDay = days[activeDayIdx];
-  const activeDayISO = activeDay.toISOString().slice(0, 10);
+  const activeDayISO = fmtISODate(activeDay);
 
   return (
     <div className="sch">

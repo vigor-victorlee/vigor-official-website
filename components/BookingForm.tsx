@@ -41,6 +41,7 @@ type Props = {
 export default function BookingForm({ slot, onClear }: Props) {
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [emailSent, setEmailSent] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   const onSubmit = async (e: React.FormEvent) => {
@@ -59,6 +60,7 @@ export default function BookingForm({ slot, onClear }: Props) {
       role: (data.get("role") as string) || "",
       brief: (data.get("brief") as string) || "",
       mode: (data.get("mode") as string) || "video",
+      contact_window: (data.get("contact_window") as string) || "",
     };
     if (!payload.name || !payload.email || !payload.company || !payload.brief) {
       setError("Fill in name, email, company, and project brief.");
@@ -80,6 +82,10 @@ export default function BookingForm({ slot, onClear }: Props) {
         const body = await res.json().catch(() => ({}));
         throw new Error(body.error || "Could not confirm booking.");
       }
+      const body = (await res.json().catch(() => ({}))) as {
+        confirmationSent?: boolean;
+      };
+      setEmailSent(body.confirmationSent !== false);
       setSuccess(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not confirm booking.");
@@ -104,7 +110,11 @@ export default function BookingForm({ slot, onClear }: Props) {
         <h3 className="bf-title">Confirmed.</h3>
         <p className="bf-success-line">{fmtSlotLong(slot)}</p>
         <ul className="bf-next">
-          <li>Calendar invite (.ics) on its way to your inbox.</li>
+          {emailSent ? (
+            <li>Calendar invite (.ics) on its way to your inbox.</li>
+          ) : (
+            <li>Booking recorded — our team will email your confirmation shortly.</li>
+          )}
           <li>An engineer — not a salesperson — will join the call.</li>
           <li>Bring a real problem. We&apos;ll architect it live.</li>
         </ul>
@@ -152,6 +162,11 @@ export default function BookingForm({ slot, onClear }: Props) {
           <label htmlFor="bf-role">Role</label>
           <input id="bf-role" name="role" type="text" autoComplete="organization-title" placeholder="CTO, Head of Eng, COO…" />
         </div>
+      </div>
+
+      <div className="hp-field" aria-hidden="true">
+        <label htmlFor="bf-contact-window">Leave this field empty</label>
+        <input id="bf-contact-window" name="contact_window" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
       <div className="bf-field">

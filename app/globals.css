@@ -470,3 +470,14 @@ section[id] { scroll-margin-top: 130px; }
   .utility-inner { padding: 6px 16px !important; }
   .hero-headline { font-size: clamp(36px, 10vw, 56px) !important; }
 }
+
+/* ====== Honeypot field (bot trap) — visually removed, never display ====== */
+.hp-field {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

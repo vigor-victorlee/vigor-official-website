@@ -1,9 +1,15 @@
 import { NextResponse } from "next/server";
+import { getClientIp, isAllowedOrigin, limitRequest } from "../../../lib/api-guard";
 
 export const runtime = "nodejs";
 
 const RECIPIENTS = ["victorlee@vigordigital.org", "info@vigordigital.org"];
-const FROM = process.env.CONTACT_FROM || "Vigor Website <onboarding@resend.dev>";
+// Default must be a Resend-verified domain sender — the resend.dev sandbox
+// address only delivers to the account owner, so lead confirmations bounce.
+const FROM = process.env.CONTACT_FROM || "Vigor Website <no-reply@thevigor.co>";
+// If FROM's domain isn't verified in Resend yet, internal notifications fall
+// back to the sandbox sender (delivers to the account owner only).
+const SANDBOX_FROM = "Vigor Website <onboarding@resend.dev>";
 
 const escape = (s: string) =>
   String(s ?? "")
@@ -65,6 +71,16 @@ function slotToUTC(dateISO: string, time: string) {
 }
 
 export async function POST(request: Request) {
+  if (!isAllowedOrigin(request)) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
+  if (!limitRequest(request, "book", 3, 10 * 60 * 1000)) {
+    return NextResponse.json(
+      { error: "Too many requests — please try again in a few minutes" },
+      { status: 429 },
+    );
+  }
+
   let payload: {
     slot?: { dateISO?: string; time?: string };
     name?: string;
@@ -73,11 +89,20 @@ export async function POST(request: Request) {
     role?: string;
     brief?: string;
     mode?: string;
+    contact_window?: string;
   };
   try {
     payload = await request.json();
   } catch {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
+  }
+
+  // Honeypot: humans never see this field; bots fill it. Pretend success,
+  // but with confirmationSent:false so a falsely-trapped human still sees
+  // honest copy, and log the hit so false positives are observable.
+  if ((payload.contact_window || "").trim()) {
+    console.warn("[book] honeypot hit", getClientIp(request));
+    return NextResponse.json({ ok: true, confirmationSent: false });
   }
 
   const dateISO = (payload.slot?.dateISO || "").trim();
@@ -117,7 +142,7 @@ export async function POST(request: Request) {
   const location =
     mode === "penang"
       ? "VIGOR HQ, SPICE Arena, Level 3A, 180 Jalan Tun Dr Awang, 11900 Relau, Penang"
-      : "Google Meet (link will be shared in calendar invite)";
+      : "Google Meet — we will email you the meeting link before the call";
 
   const slotHuman = `${dateISO} · ${time} MYT`;
   const internalSubject = `[Vigor] New consultation booking — ${company} · ${slotHuman}`;
@@ -166,45 +191,70 @@ export async function POST(request: Request) {
       </p>
     </div>`;
 
-  // Internal notification
-  const internalRes = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from: FROM,
-      to: RECIPIENTS,
-      reply_to: email,
-      subject: internalSubject,
-      html: internalHtml,
-    }),
-  });
+  // Internal notification — never lose the lead: if the configured sender is
+  // rejected (e.g. domain not verified in Resend), retry via the sandbox.
+  const sendInternal = (from: string) =>
+    fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from,
+        to: RECIPIENTS,
+        reply_to: email,
+        subject: internalSubject,
+        html: internalHtml,
+      }),
+    });
+
+  let internalRes = await sendInternal(FROM);
+  if (!internalRes.ok && FROM !== SANDBOX_FROM) {
+    const detail = await internalRes.text().catch(() => "");
+    console.error(
+      "[book] internal send failed with configured sender — retrying via sandbox. Verify the domain in Resend or set CONTACT_FROM.",
+      internalRes.status,
+      detail,
+    );
+    internalRes = await sendInternal(SANDBOX_FROM);
+  }
   if (!internalRes.ok) {
     const detail = await internalRes.text().catch(() => "");
     console.error("[book] internal Resend error", internalRes.status, detail);
     return NextResponse.json({ error: "Failed to record booking" }, { status: 502 });
   }
 
-  // User confirmation with .ics attachment (best-effort; non-fatal if it fails)
-  await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from: FROM,
-      to: [email],
-      reply_to: "victorlee@vigordigital.org",
-      subject: userSubject,
-      html: userHtml,
-      attachments: [
-        { filename: "vigor-consultation.ics", content: icsBase64 },
-      ],
-    }),
-  }).catch((e) => console.warn("[book] user confirmation failed", e));
+  // User confirmation with .ics attachment (non-fatal, but surfaced to the
+  // client so the success screen doesn't promise an email that never sent)
+  let confirmationSent = false;
+  try {
+    const userRes = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: FROM,
+        to: [email],
+        reply_to: "victorlee@vigordigital.org",
+        subject: userSubject,
+        html: userHtml,
+        attachments: [
+          { filename: "vigor-consultation.ics", content: icsBase64 },
+        ],
+      }),
+    });
+    if (userRes.ok) {
+      confirmationSent = true;
+    } else {
+      const detail = await userRes.text().catch(() => "");
+      console.error("[book] user confirmation Resend error", userRes.status, detail);
+    }
+  } catch (e) {
+    console.error("[book] user confirmation failed", e);
+  }
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, confirmationSent });
 }
