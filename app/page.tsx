@@ -2,7 +2,8 @@ import Nav from "@/components/Nav";
 import GeminiEffect from "@/components/GeminiEffect";
 import AppleCarousel from "@/components/AppleCarousel";
 import Footer from "@/components/Footer";
-import { INDUSTRY_CARDS, CAPABILITY_CARDS } from "@/lib/cards";
+import { CAPABILITY_CARDS } from "@/lib/cards";
+import { INDUSTRIES } from "@/lib/industries";
 import TrustMarquee from "@/components/TrustMarquee";
 import Reveal from "@/components/Reveal";
 import Projects from "@/components/Projects";
@@ -58,24 +59,43 @@ export default function Page() {
         </div>
       </div>
 
-      {/* INDUSTRIES */}
-      <Reveal stagger={0.06}>
-        <section className="section industries-section" id="industries">
-          <div className="container-wide">
-            <div className="section-head reveal">
-              <div className="left">
-                <div className="eyebrow-violet">Industries we serve</div>
-                <h2>Six verticals.<br />One engineering practice.</h2>
-              </div>
-              <div className="right">
-                <p className="lede">From hospital floors to factory lines, traffic intersections to F&amp;B counters — we engineer software, hardware, and AI systems where uptime, accuracy, and audit pressure are real.</p>
-              </div>
-            </div>
-
-            <AppleCarousel cards={INDUSTRY_CARDS} idPrefix="industry" />
+      {/* INDUSTRIES — Spine dark section */}
+      <section className="ind-spine zone-dark" id="industries">
+        <div className="container">
+          <div className="ind-header">
+            <span className="eyebrow-mono">
+              <span className="dot" />
+              Industries
+            </span>
+            <h2 className="display-l ind-headline">
+              Six sectors.<br />One engineering practice.
+            </h2>
+            <p className="ind-lede">
+              From hospital floors to factory lines, traffic intersections to F&amp;B counters — we engineer software, hardware, and AI systems where uptime, accuracy, and audit pressure are real.
+            </p>
           </div>
-        </section>
-      </Reveal>
+
+          <Reveal stagger={0.08}>
+            <div className="ind-grid">
+              {INDUSTRIES.map((industry, i) => (
+                <a
+                  key={industry.slug}
+                  href={`/industries/${industry.slug}`}
+                  className="ind-card reveal"
+                  aria-label={industry.label}
+                >
+                  <span className="ind-card-index eyebrow-mono">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="ind-card-title">{industry.label}</h3>
+                  <p className="ind-card-blurb">{industry.lede.split(". ")[0]}.</p>
+                  <span className="ind-card-arrow" aria-hidden="true">→</span>
+                </a>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
 
       {/* PROJECTS */}
       <Reveal stagger={0.04}>

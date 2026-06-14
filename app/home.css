@@ -159,3 +159,147 @@
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   INDUSTRIES — Spine dark card grid (Task 8)
+   Sits below trust strip, both zone-dark — no seam between them.
+   ========================================================================== */
+
+.ind-spine {
+  padding-block: var(--section-y);
+  border-top: 1px solid var(--hair-ink);
+}
+
+/* Section header: eyebrow → headline → lede, left-aligned */
+.ind-header {
+  margin-bottom: clamp(48px, 6vw, 72px);
+  max-width: 720px;
+}
+
+.ind-header .eyebrow-mono {
+  margin-bottom: 20px;
+  color: var(--violet-bright);
+}
+
+.ind-header .eyebrow-mono .dot {
+  box-shadow: 0 0 0 4px rgba(123, 107, 255, 0.18);
+}
+
+.ind-headline {
+  margin-bottom: 20px;
+}
+
+.ind-lede {
+  color: var(--on-ink-mut);
+  max-width: 58ch;
+  line-height: 1.65;
+  font-size: var(--text-base);
+}
+
+/* Card grid: 3-col on wide, 2-col on mid, 1-col on narrow */
+.ind-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* Each card is a full-bleed <a> — dark surface, hairline border, rounded */
+.ind-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(24px, 3vw, 36px);
+  background: var(--ink-1);
+  border: 1px solid var(--hair-ink);
+  border-radius: var(--r-lg);
+  text-decoration: none;
+  color: var(--on-ink);
+  /* GPU-friendly transitions: transform + border-color */
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+  will-change: transform;
+  /* Ensure the whole card is the interactive hit target */
+  position: relative;
+}
+
+.ind-card:hover,
+.ind-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--violet);
+  box-shadow: 0 8px 32px rgba(123, 107, 255, 0.14);
+  outline: none;
+}
+
+/* focus-visible ring for keyboard nav — override translateY but keep ring */
+.ind-card:focus-visible {
+  outline: 2px solid var(--violet-bright);
+  outline-offset: 3px;
+}
+
+/* Mono index number */
+.ind-card-index {
+  font-size: var(--text-xs);
+  color: var(--on-ink-dim);
+  letter-spacing: var(--tracking-wide);
+  margin-bottom: 4px;
+  /* Remove dot from eyebrow-mono inherited display flex */
+  display: block;
+}
+
+.ind-card-index .dot {
+  display: none;
+}
+
+/* Industry name */
+.ind-card-title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--on-ink);
+  margin: 0;
+  line-height: 1.25;
+}
+
+/* One-line blurb */
+.ind-card-blurb {
+  font-size: var(--text-sm);
+  color: var(--on-ink-mut);
+  line-height: 1.55;
+  margin: 0;
+  flex: 1;
+}
+
+/* Arrow — pushed to bottom right via margin-top: auto */
+.ind-card-arrow {
+  display: block;
+  margin-top: auto;
+  padding-top: 16px;
+  font-size: var(--text-sm);
+  color: var(--violet-bright);
+  font-family: var(--font-mono);
+  transition: transform 0.18s ease;
+}
+
+.ind-card:hover .ind-card-arrow,
+.ind-card:focus-visible .ind-card-arrow {
+  transform: translateX(4px);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .ind-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .ind-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .ind-header {
+    margin-bottom: 36px;
+  }
+}
