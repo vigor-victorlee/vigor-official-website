@@ -16,6 +16,7 @@ export default function Page() {
   return (
     <>
       <Nav />
+      <main id="main">
 
       {/* HERO */}
       <section className="hero">
@@ -362,6 +363,7 @@ export default function Page() {
         </div>
       </section>
 
+      </main>
       {/* FOOTER */}
 <Footer />
       <PopupCTA />

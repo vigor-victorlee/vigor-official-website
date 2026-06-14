@@ -1,7 +1,21 @@
 import type { Metadata } from "next";
+import { Schibsted_Grotesk, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import "lenis/dist/lenis.css";
 import SmoothScroll from "@/components/SmoothScroll";
+
+const display = Schibsted_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-display",
+  display: "swap",
+});
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 const SITE_URL = "https://thevigor.co";
 const SITE_TITLE = "VIGOR — Engineered, not pitched.";
@@ -58,15 +72,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <head>
-        <link
-          href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" className={`${display.variable} ${mono.variable}`}>
       <body data-accent="violet" data-hero-mood="cosmic" data-corner="rounded" data-motion="on">
         <SmoothScroll />
+        <a href="#main" className="skip-link">Skip to content</a>
         {children}
       </body>
     </html>
