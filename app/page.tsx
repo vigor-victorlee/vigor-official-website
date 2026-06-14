@@ -1,8 +1,4 @@
 import Nav from "@/components/Nav";
-import HeroSubRotator from "@/components/HeroSubRotator";
-import HeroHeadline from "@/components/HeroHeadline";
-import HeroSpotlight from "@/components/HeroSpotlight";
-import HeroIndustryDeck from "@/components/HeroIndustryDeck";
 import GeminiEffect from "@/components/GeminiEffect";
 import AppleCarousel from "@/components/AppleCarousel";
 import Footer from "@/components/Footer";
@@ -18,99 +14,39 @@ export default function Page() {
       <Nav />
       <main id="main">
 
-      {/* HERO */}
-      <section className="hero">
-        <HeroSpotlight />
-        <div className="container-wide">
-          <div className="hero-grid">
-            <div className="hero-left fade-up fade-up-1">
-              <div className="hero-eyebrow">
-                <span className="dot" />
-                Six industries · One engineering practice
-              </div>
-              <HeroHeadline />
-              <HeroSubRotator />
-              <div className="hero-ctas">
-                <a className="btn btn-primary" href="/contact">
-                  Run a 4-week pilot
-                  <svg className="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M5 12h14M13 5l7 7-7 7" />
-                  </svg>
-                </a>
-                <a className="btn btn-ghost" href="#industries">Explore industries</a>
-              </div>
+      {/* HERO — Spine dark zone */}
+      <section className="hero-spine zone-dark">
+        {/* Background layers */}
+        <div className="hero-bg-grid" aria-hidden="true" />
+        <div className="hero-bg-glow" aria-hidden="true" />
+
+        <div className="container hero-spine-inner">
+          <Reveal stagger={0.09}>
+            <span className="eyebrow-mono reveal">
+              <span className="dot" />
+              OPERATOR-BUILT DEEPTECH · PENANG, MY
+            </span>
+
+            <h1 className="display-hero reveal">
+              Engineered,<br />
+              not <span style={{ color: "var(--violet-bright)" }}>pitched.</span>
+            </h1>
+
+            <p className="lede reveal" style={{ color: "var(--on-ink-mut)" }}>
+              We retrofit legacy machines, ship factory-floor AI, and wire ESG to the source of truth — for government and enterprise operators who answer to auditors, not investors.
+            </p>
+
+            <div className="hero-cta reveal">
+              <a className="btn btn-primary" href="/contact">Run a 4-week pilot</a>
+              <a className="btn btn-ghost" href="/work">See the work →</a>
             </div>
 
-            <div className="hero-schematic fade-up fade-up-3">
-              <HeroIndustryDeck />
+            <div className="hero-meta reveal">
+              <span><b className="stat">30-day</b> retrofit to insight</span>
+              <span><b className="stat">9</b> regulated sectors</span>
+              <span><b className="stat">Scope 1–3</b> wired to the floor</span>
             </div>
-            {/* legacy schematic removed
-              <div className="schematic-head">
-                <span>VIGOR · Data spine</span>
-                <span className="live"><span className="pulse" />Live</span>
-              </div>
-              <div className="schematic-body">
-                <svg className="schematic-svg" viewBox="0 0 400 320" fill="none">
-                  <defs>
-                    <linearGradient id="line-grad" x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stopColor="rgba(255,255,255,0.15)" />
-                      <stop offset="50%" stopColor="rgba(106,13,221,0.85)" />
-                      <stop offset="100%" stopColor="rgba(255,255,255,0.15)" />
-                    </linearGradient>
-                    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
-                      <circle cx="1" cy="1" r="0.5" fill="rgba(255,255,255,0.12)" />
-                    </pattern>
-                  </defs>
-                  <rect width="400" height="320" fill="url(#dots)" />
-                  <g fontFamily="JetBrains Mono, monospace" fontSize="9" fill="rgba(255,255,255,0.55)" letterSpacing="0.04em">
-                    <rect x="20" y="40" width="92" height="36" rx="4" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.16)" />
-                    <text x="34" y="62">PLC · CNC</text>
-                    <rect x="20" y="100" width="92" height="36" rx="4" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.16)" />
-                    <text x="34" y="122">SCADA</text>
-                    <rect x="20" y="160" width="92" height="36" rx="4" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.16)" />
-                    <text x="34" y="182">SENSORS</text>
-                    <rect x="20" y="220" width="92" height="36" rx="4" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.16)" />
-                    <text x="34" y="242">ERP · MES</text>
-                  </g>
-                  <g stroke="url(#line-grad)" strokeWidth="1" fill="none">
-                    <path d="M112 58 Q 160 58, 180 130 L 200 140" />
-                    <path d="M112 118 Q 160 118, 180 140 L 200 145" />
-                    <path d="M112 178 Q 160 178, 180 150 L 200 155" />
-                    <path d="M112 238 Q 160 238, 180 165 L 200 160" />
-                  </g>
-                  <g>
-                    <rect x="200" y="120" width="92" height="80" rx="6" fill="rgba(106,13,221,0.18)" stroke="rgba(106,13,221,0.6)" strokeWidth="1" />
-                    <text x="217" y="155" fontFamily="Manrope, sans-serif" fontSize="11" fontWeight="700" fill="white" letterSpacing="0.04em">VIGOR</text>
-                    <text x="208" y="175" fontFamily="JetBrains Mono, monospace" fontSize="8" fill="rgba(255,255,255,0.62)" letterSpacing="0.06em">DATA SPINE</text>
-                    <circle cx="246" cy="190" r="3" fill="#6A0DDD">
-                      <animate attributeName="opacity" values="0.4;1;0.4" dur="1.6s" repeatCount="indefinite" />
-                    </circle>
-                  </g>
-                  <g stroke="url(#line-grad)" strokeWidth="1" fill="none">
-                    <path d="M292 140 Q 320 140, 340 70 L 360 70" />
-                    <path d="M292 160 Q 320 160, 340 130 L 360 130" />
-                    <path d="M292 180 Q 320 180, 340 190 L 360 190" />
-                    <path d="M292 200 Q 320 200, 340 250 L 360 250" />
-                  </g>
-                  <g fontFamily="JetBrains Mono, monospace" fontSize="9" letterSpacing="0.04em">
-                    <rect x="290" y="52" width="92" height="36" rx="4" fill="rgba(106,13,221,0.08)" stroke="rgba(106,13,221,0.4)" />
-                    <text x="304" y="74" fill="rgba(229,212,251,0.92)">AI INSIGHT</text>
-                    <rect x="290" y="112" width="92" height="36" rx="4" fill="rgba(106,13,221,0.08)" stroke="rgba(106,13,221,0.4)" />
-                    <text x="304" y="134" fill="rgba(229,212,251,0.92)">OEE · UPTIME</text>
-                    <rect x="290" y="172" width="92" height="36" rx="4" fill="rgba(106,13,221,0.08)" stroke="rgba(106,13,221,0.4)" />
-                    <text x="304" y="194" fill="rgba(229,212,251,0.92)">ESG · CBAM</text>
-                    <rect x="290" y="232" width="92" height="36" rx="4" fill="rgba(106,13,221,0.08)" stroke="rgba(106,13,221,0.4)" />
-                    <text x="304" y="254" fill="rgba(229,212,251,0.92)">AGENT OPS</text>
-                  </g>
-                </svg>
-              </div>
-              <div className="schematic-foot" style={{ padding: "0 20px 18px" }}>
-                <div className="sf-stat"><div className="k">Throughput</div><div className="v">1.8M<span className="accent">/d</span></div></div>
-                <div className="sf-stat"><div className="k">Latency p99</div><div className="v">42<span className="accent">ms</span></div></div>
-                <div className="sf-stat"><div className="k">Uptime</div><div className="v">99.98<span className="accent">%</span></div></div>
-              </div>
-            end of legacy */}
-          </div>
+          </Reveal>
         </div>
       </section>
 

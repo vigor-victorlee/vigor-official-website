@@ -1,1 +1,113 @@
 /* Spine homepage section styles. Imported LAST so it overrides legacy section CSS. */
+
+/* ==========================================================================
+   HERO — Spine dark zone
+   Matches docs/redesign/directions/spine.html hero board.
+   ========================================================================== */
+
+.hero-spine {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(110px, 12vw, 150px) clamp(80px, 10vw, 130px);
+}
+
+/* Schematic grid — faint horizontal + vertical lines, radial-masked so they
+   concentrate in the upper-right and fade toward the content area */
+.hero-bg-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--hair-ink) 1px, transparent 1px),
+    linear-gradient(90deg, var(--hair-ink) 1px, transparent 1px);
+  background-size: 64px 64px;
+  opacity: 0.55;
+  -webkit-mask-image: radial-gradient(ellipse 72% 80% at 78% 18%, #000 0%, transparent 68%);
+  mask-image: radial-gradient(ellipse 72% 80% at 78% 18%, #000 0%, transparent 68%);
+}
+
+/* Radial violet glow — upper-right, soft atmospheric bloom */
+.hero-bg-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    820px 460px at 82% 8%,
+    rgba(123, 107, 255, 0.28) 0%,
+    var(--accent-ghost) 38%,
+    transparent 65%
+  );
+}
+
+/* Inner content column — max 960px, sits above the bg layers */
+.hero-spine-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 960px;
+}
+
+/* Eyebrow — margin gives it air above the headline */
+.hero-spine-inner .eyebrow-mono {
+  margin-bottom: 30px;
+  color: var(--violet-bright);
+}
+
+.hero-spine-inner .eyebrow-mono .dot {
+  box-shadow: 0 0 0 4px rgba(123, 107, 255, 0.18);
+}
+
+/* Headline — extra bottom margin before the lede */
+.hero-spine-inner .display-hero {
+  margin-bottom: 28px;
+}
+
+/* Lede — comfortable reading width, generous top breathing room */
+.hero-spine-inner .lede {
+  margin-top: 0;
+  margin-bottom: 0;
+  max-width: 62ch;
+}
+
+/* CTA row */
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 44px;
+}
+
+/* Meta row — mono proof stats */
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 54px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  color: var(--on-ink-dim);
+}
+
+.hero-meta b.stat {
+  color: var(--on-ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Responsive: tighten padding + stack meta on narrow viewports */
+@media (max-width: 640px) {
+  .hero-spine {
+    padding-block: 88px 64px;
+  }
+
+  .hero-meta {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
