@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Direction C — Spine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#0E0B16; --paper:#F7F6F2; --paper-ink:#16131D; --paper-mut:#5C5668;
+    --violet:#8B7BFF; --violet-deep:#6D5BFF; --line:rgba(255,255,255,.10);
+    --mut:#A49DBE; --txt:#F2EFFA;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body{font-family:"Schibsted Grotesk",system-ui,sans-serif;background:var(--ink);color:var(--txt)}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 56px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(14,11,22,.72);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .logo{font-weight:800;font-size:22px;letter-spacing:.16em}
+  .logo span{color:var(--violet)}
+  .nav-links{display:flex;gap:38px;font-size:14.5px;color:var(--mut);font-weight:500}
+  .nav-links a{color:inherit;text-decoration:none}
+  .nav-cta{font-size:13px;font-weight:600;color:var(--ink);background:var(--violet);padding:11px 20px;border-radius:8px;letter-spacing:.01em}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;padding:118px 0 130px}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(820px 460px at 78% 8%,rgba(123,107,255,.30),transparent 62%);pointer-events:none}
+  .hero::after{content:"";position:absolute;inset:0;opacity:.5;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(circle at 70% 20%,#000,transparent 70%);mask-image:radial-gradient(circle at 70% 20%,#000,transparent 70%)}
+  .hero-in{position:relative;z-index:1;max-width:960px}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.26em;color:var(--violet);font-weight:500;margin-bottom:30px}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--violet);box-shadow:0 0 0 4px rgba(123,107,255,.18)}
+  h1{font-size:96px;line-height:.98;letter-spacing:-.035em;font-weight:700;text-wrap:balance}
+  h1 .grad{color:var(--violet)}
+  .sub{margin-top:30px;max-width:680px;font-size:21px;line-height:1.55;color:#CFC9E2;font-weight:400}
+  .cta-row{display:flex;gap:16px;margin-top:44px;align-items:center}
+  .btn-p{font-size:15px;font-weight:600;color:var(--ink);background:var(--violet);padding:16px 28px;border-radius:10px;text-decoration:none}
+  .btn-g{font-size:15px;font-weight:600;color:var(--txt);padding:16px 26px;border-radius:10px;text-decoration:none;border:1px solid rgba(255,255,255,.18)}
+  .meta-row{display:flex;gap:30px;margin-top:54px;font-size:13px;color:var(--mut)}
+  .meta-row b{color:var(--txt);font-weight:600}
+
+  /* trust */
+  .trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.015)}
+  .trust-in{display:flex;align-items:center;gap:44px;height:96px;flex-wrap:wrap}
+  .trust-lab{font-size:11px;letter-spacing:.22em;color:var(--mut)}
+  .trust-logos{display:flex;gap:40px;font-weight:600;font-size:18px;color:#7C7796;letter-spacing:.01em}
+
+  /* light proof section — the "mixed" tell */
+  .proof{background:var(--paper);color:var(--paper-ink);padding:108px 0}
+  .proof-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:54px}
+  .proof-eye{font-size:12px;letter-spacing:.24em;color:var(--violet-deep);font-weight:600}
+  .proof h2{font-size:46px;letter-spacing:-.025em;line-height:1.05;font-weight:700;max-width:620px;margin-top:16px}
+  .proof-link{font-size:14px;font-weight:600;color:var(--paper-ink);text-decoration:none;border-bottom:2px solid var(--violet)}
+  .cards{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+  .case{background:#fff;border:1px solid rgba(20,17,29,.09);border-radius:18px;padding:40px}
+  .case .tag{font-size:11px;letter-spacing:.18em;color:var(--paper-mut);font-weight:600}
+  .case .big{font-size:64px;font-weight:800;letter-spacing:-.03em;margin:18px 0 6px;font-variant-numeric:tabular-nums}
+  .case .big em{font-style:normal;color:var(--violet-deep)}
+  .case p{font-size:17px;line-height:1.5;color:#37323F;max-width:460px}
+  .case.dark{background:var(--ink);color:var(--txt);border-color:transparent;display:flex;flex-direction:column;justify-content:space-between}
+  .case.dark .q{font-size:21px;line-height:1.4;font-weight:500;letter-spacing:-.01em}
+  .case.dark .by{font-size:13px;color:var(--mut);margin-top:auto;padding-top:26px}
+  .case.dark .by b{color:var(--txt);font-weight:600}
+</style>
+</head>
+<body>
+  <nav><div class="wrap nav-in">
+    <div class="logo">VIGOR<span>.</span></div>
+    <div class="nav-links"><a>Capabilities</a><a>Industries</a><a>Work</a><a>Products</a><a>Insights</a></div>
+    <a class="nav-cta">Run a 4-week pilot</a>
+  </div></nav>
+
+  <header class="hero"><div class="wrap hero-in">
+    <span class="eyebrow mono"><span class="dot"></span>OPERATOR-BUILT DEEPTECH · PENANG, MY</span>
+    <h1>Engineered,<br>not <span class="grad">pitched.</span></h1>
+    <p class="sub">We retrofit legacy machines, ship factory-floor AI, and wire ESG to the source of truth — for government and enterprise operators who answer to auditors, not investors.</p>
+    <div class="cta-row">
+      <a class="btn-p">Run a 4-week pilot</a>
+      <a class="btn-g">See the work →</a>
+    </div>
+    <div class="meta-row mono">
+      <span><b>30-day</b> retrofit to insight</span>
+      <span><b>9</b> regulated sectors</span>
+      <span><b>Scope 1–3</b> wired to the floor</span>
+    </div>
+  </div></header>
+
+  <section class="trust"><div class="wrap trust-in">
+    <span class="trust-lab mono">DELIVERED ALONGSIDE</span>
+    <div class="trust-logos"><span>Microsoft</span><span>Dell</span><span>Red Hat</span><span>MIMOS</span><span>MIDA</span><span>SIRIM</span></div>
+  </div></section>
+
+  <section class="proof"><div class="wrap">
+    <div class="proof-head">
+      <div><div class="proof-eye mono">PROOF, NOT PROMISES</div><h2>What operators get in the first month.</h2></div>
+      <a class="proof-link">All case studies →</a>
+    </div>
+    <div class="cards">
+      <article class="case">
+        <div class="tag mono">A FEDERAL AGENCY · DIGITAL GOVERNMENT</div>
+        <div class="big"><em>−63%</em> queue</div>
+        <p>A national permitting backlog cleared in eight weeks — one workflow instrumented, one model in production, audit trail intact.</p>
+      </article>
+      <article class="case dark">
+        <div class="q">"They sent an engineer, not an account manager. Week four we had a working line, not a slide deck."</div>
+        <div class="by mono">— Head of operations, <b>regional manufacturer</b></div>
+      </article>
+    </div>
+  </div></section>
+</body>
+</html>
