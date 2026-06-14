@@ -8,6 +8,7 @@ import TrustMarquee from "@/components/TrustMarquee";
 import Reveal from "@/components/Reveal";
 import Projects from "@/components/Projects";
 import PopupCTA from "@/components/PopupCTA";
+import InstrumentPanel from "@/components/InstrumentPanel";
 
 export default function Page() {
   return (
@@ -149,7 +150,7 @@ export default function Page() {
                 <p>Each product carries the VIGOR foundation — type, motion, iconography, engineering posture — and earns its own accent identity.</p>
                 <ul className="arm-bullets">
                   <li><Check />Xentr.AI — non-invasive factory operating system</li>
-                  <li><Check />ESG / CBAM compliance product (in design)</li>
+                  <li><Check />VIGOR ESG — CBAM-native compliance, wired to the floor</li>
                   <li><Check />Shared data spine across the portfolio</li>
                   <li><Check />Hybrid endorsed brand — VIGOR endorses, doesn&apos;t lock up</li>
                 </ul>
@@ -179,107 +180,80 @@ export default function Page() {
         </section>
       </Reveal>
 
-      {/* PRODUCTS */}
-      <Reveal>
-        <section className="section products" id="products">
-          <div className="container-wide">
-            <div className="section-head reveal">
-              <div className="left">
-                <div className="eyebrow-violet">The portfolio</div>
-                <h2>Products that share<br />one engineering spine.</h2>
-              </div>
-              <div className="right">
-                <p>The VIGOR mark endorses. Each product earns its own identity. The foundation — Manrope, motion, iconography, engineering posture — travels.</p>
-              </div>
+      {/* PRODUCTS — Spine dark zone */}
+      <section className="prod-spine zone-dark" id="products">
+        <div className="container">
+          <Reveal stagger={0.08}>
+            {/* Section header */}
+            <div className="prod-header reveal">
+              <span className="eyebrow-mono">
+                <span className="dot" />
+                Products
+              </span>
+              <h2 className="display-l prod-headline">
+                Two products.<br />One engineering spine.
+              </h2>
+              <p className="prod-lede">
+                The VIGOR mark endorses. Each product earns its own identity. The foundation — type, motion, data backbone, engineering posture — travels across the portfolio.
+              </p>
             </div>
 
-            <div className="products-stack">
-              <article className="product-card reveal beam-card">
-                <div>
-                  <div className="product-mark">Product 01 · Factory operating system</div>
-                  <h3>Xentr.AI</h3>
-                  <div className="tagline">Non-invasive IIoT + agentic AI for the factory floor.</div>
-                  <p className="desc">A factory operating system that retrofits to legacy machines without ripping the line — turning PLC and SCADA signals into agent-ready insight, OEE intelligence, and predictive maintenance.</p>
-                  <div className="actions">
-                    <a className="btn btn-light" href="#contact">Learn more</a>
-                    <a className="btn btn-ghost" href="#contact">Book a walkthrough</a>
-                  </div>
-                </div>
-                <div className="visual xentr">
-                  <div className="badge-status live"><span className="dot" />In market</div>
-                  <svg viewBox="0 0 320 240" style={{ width: "100%", height: "100%", display: "block" }}>
-                    <defs>
-                      <linearGradient id="xen-line" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stopColor="rgba(0,180,255,0.15)" />
-                        <stop offset="50%" stopColor="rgba(0,180,255,0.85)" />
-                        <stop offset="100%" stopColor="rgba(0,180,255,0.15)" />
-                      </linearGradient>
-                    </defs>
-                    <g stroke="rgba(255,255,255,0.08)" strokeWidth="1">
-                      <line x1="40" y1="60" x2="280" y2="60" />
-                      <line x1="40" y1="100" x2="280" y2="100" />
-                      <line x1="40" y1="140" x2="280" y2="140" />
-                      <line x1="40" y1="180" x2="280" y2="180" />
-                    </g>
-                    <path d="M40 150 L 70 130 L 100 140 L 130 90 L 160 110 L 190 70 L 220 95 L 250 80 L 280 60" fill="none" stroke="url(#xen-line)" strokeWidth="2" />
-                    <path d="M40 170 L 70 160 L 100 165 L 130 130 L 160 145 L 190 115 L 220 130 L 250 120 L 280 105" fill="none" stroke="rgba(255,255,255,0.32)" strokeWidth="1" strokeDasharray="3 3" />
-                    <g fontFamily="JetBrains Mono, monospace" fontSize="8" fill="rgba(255,255,255,0.42)">
-                      <text x="40" y="210">06:00</text>
-                      <text x="120" y="210">10:00</text>
-                      <text x="200" y="210">14:00</text>
-                      <text x="260" y="210">18:00</text>
-                    </g>
-                    <text x="40" y="40" fontFamily="Manrope, sans-serif" fontSize="11" fontWeight="700" fill="white" letterSpacing="0.04em">OEE · LINE 03</text>
-                    <text x="220" y="40" fontFamily="JetBrains Mono, monospace" fontSize="14" fontWeight="700" fill="#7ED4FF">94.2%</text>
-                  </svg>
-                </div>
-              </article>
+            {/* Product layout: copy left, panel right */}
+            <div className="prod-layout reveal">
 
-              <article className="product-card reveal beam-card">
-                <div>
-                  <div className="product-mark">Product 02 · ESG &amp; CBAM compliance</div>
-                  <h3>VIGOR ESG</h3>
-                  <div className="tagline">CBAM-native compliance, wired to the floor.</div>
-                  <p className="desc">A Malaysian-built CBAM and ESG platform with the IIoT spine underneath. Auditable Scope 1, 2, 3 — connected to the same data backbone Xentr.AI runs on. APAC-built where the rest of the category isn&apos;t.</p>
-                  <div className="actions">
-                    <a className="btn btn-light" href="#contact">Learn more</a>
-                    <a className="btn btn-ghost" href="#contact">Join the design partner program</a>
+              {/* Left column: both products */}
+              <div className="prod-cards">
+
+                {/* Xentr.AI */}
+                <article className="prod-item">
+                  <div className="prod-item-mark eyebrow-mono">Product 01 · Factory operating system</div>
+                  <div className="prod-item-status">
+                    <span className="prod-status-dot" aria-hidden="true" />
+                    In market
                   </div>
+                  <h3 className="prod-item-name">Xentr.AI</h3>
+                  <p className="prod-item-tagline">Non-invasive IIoT + agentic AI for the factory floor.</p>
+                  <p className="prod-item-desc">
+                    A factory operating system that retrofits to legacy machines without ripping the line — turning PLC and SCADA signals into agent-ready insight, OEE intelligence, and predictive maintenance.
+                  </p>
+                  <div className="prod-item-actions">
+                    <a className="btn btn-primary" href="https://xentr.ai" target="_blank" rel="noopener noreferrer">Visit Xentr.AI →</a>
+                    <a className="btn btn-ghost" href="/contact">Book a walkthrough</a>
+                  </div>
+                </article>
+
+                {/* VIGOR ESG */}
+                <article className="prod-item prod-item--esg">
+                  <div className="prod-item-mark eyebrow-mono">Product 02 · ESG &amp; CBAM compliance</div>
+                  <div className="prod-item-status">
+                    <span className="prod-status-dot" aria-hidden="true" />
+                    Live
+                  </div>
+                  <h3 className="prod-item-name">VIGOR ESG</h3>
+                  <p className="prod-item-tagline">CBAM-native compliance, wired to the floor.</p>
+                  <p className="prod-item-desc">
+                    A Malaysian-built CBAM and ESG platform with the IIoT spine underneath. Auditable Scope 1, 2, 3 — connected to the same data backbone Xentr.AI runs on. APAC-built where the rest of the category isn&apos;t.
+                  </p>
+                  <div className="prod-item-actions">
+                    <a className="btn btn-ghost" href="/contact">Learn more</a>
+                  </div>
+                </article>
+
+                {/* CTA row */}
+                <div className="prod-cta-row">
+                  <a className="btn btn-ghost" href="/products">See the full portfolio →</a>
+                  <a className="btn btn-ghost" href="/contact">Contact us</a>
                 </div>
-                <div className="visual esg">
-                  <div className="badge-status preview"><span className="dot" />In design</div>
-                  <svg viewBox="0 0 320 240" style={{ width: "100%", height: "100%", display: "block" }}>
-                    <defs>
-                      <linearGradient id="esg-bar" x1="0" y1="1" x2="0" y2="0">
-                        <stop offset="0%" stopColor="rgba(106,13,221,0.4)" />
-                        <stop offset="100%" stopColor="rgba(229,212,251,0.95)" />
-                      </linearGradient>
-                    </defs>
-                    <text x="40" y="40" fontFamily="Manrope, sans-serif" fontSize="11" fontWeight="700" fill="white" letterSpacing="0.04em">CBAM EMBEDDED EMISSIONS</text>
-                    <text x="220" y="40" fontFamily="JetBrains Mono, monospace" fontSize="11" fill="rgba(255,255,255,0.55)">tCO₂e/Q</text>
-                    <g>
-                      <rect x="50" y="120" width="22" height="80" fill="url(#esg-bar)" rx="2" />
-                      <rect x="86" y="100" width="22" height="100" fill="url(#esg-bar)" rx="2" />
-                      <rect x="122" y="80" width="22" height="120" fill="url(#esg-bar)" rx="2" />
-                      <rect x="158" y="90" width="22" height="110" fill="url(#esg-bar)" rx="2" />
-                      <rect x="194" y="70" width="22" height="130" fill="url(#esg-bar)" rx="2" />
-                      <rect x="230" y="60" width="22" height="140" fill="url(#esg-bar)" rx="2" opacity="0.6" stroke="rgba(229,212,251,0.6)" strokeDasharray="2 2" />
-                    </g>
-                    <g fontFamily="JetBrains Mono, monospace" fontSize="8" fill="rgba(255,255,255,0.42)">
-                      <text x="55" y="216">Q1</text>
-                      <text x="91" y="216">Q2</text>
-                      <text x="127" y="216">Q3</text>
-                      <text x="163" y="216">Q4</text>
-                      <text x="199" y="216">Q1</text>
-                      <text x="235" y="216">FCST</text>
-                    </g>
-                  </svg>
-                </div>
-              </article>
+              </div>
+
+              {/* Right column: InstrumentPanel */}
+              <div className="prod-panel-col">
+                <InstrumentPanel />
+              </div>
             </div>
-          </div>
-        </section>
-      </Reveal>
+          </Reveal>
+        </div>
+      </section>
 
       {/* GEMINI EFFECT */}
       <GeminiEffect />
