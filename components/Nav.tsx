@@ -7,9 +7,15 @@ import { MENUS } from "@/lib/menus";
 import MegaMenu from "./MegaMenu";
 import MobileDrawer from "./MobileDrawer";
 
-const MAIN_NAV = [
+const MAIN_NAV: Array<
+  | { label: string; mm: string; hasDropdown: true; href?: undefined }
+  | { label: string; href: string; hasDropdown?: false; mm?: undefined }
+> = [
   { label: "Capabilities", mm: "capabilities", hasDropdown: true },
-  { label: "Solutions", mm: "solutions", hasDropdown: true },
+  { label: "Industries",   mm: "solutions",    hasDropdown: true },
+  { label: "Work",         href: "/work" },
+  { label: "Products",     href: "/products" },
+  { label: "Insights",     href: "/insights" },
 ];
 
 const UTILITY_NAV = [
@@ -106,29 +112,44 @@ export default function Nav() {
             </a>
 
             <nav className="main-links" aria-label="Main">
-              {MAIN_NAV.map((item) => (
-                <button
-                  key={item.label}
-                  type="button"
-                  className={`main-link${openMm === item.mm ? " is-open" : ""}`}
-                  onMouseEnter={() => {
-                    cancelClose();
-                    setOpenMm(item.mm);
-                  }}
-                  onFocus={() => setOpenMm(item.mm)}
-                  onClick={() => setOpenMm(openMm === item.mm ? null : item.mm)}
-                >
-                  {item.label}
-                  <svg className="caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M6 9l6 6 6-6" />
-                  </svg>
-                </button>
-              ))}
+              {MAIN_NAV.map((item) =>
+                item.hasDropdown ? (
+                  <button
+                    key={item.label}
+                    type="button"
+                    className={`main-link${openMm === item.mm ? " is-open" : ""}`}
+                    aria-haspopup="true"
+                    aria-expanded={openMm === item.mm}
+                    onMouseEnter={() => {
+                      cancelClose();
+                      setOpenMm(item.mm);
+                    }}
+                    onFocus={() => setOpenMm(item.mm)}
+                    onClick={() => setOpenMm(openMm === item.mm ? null : item.mm)}
+                  >
+                    {item.label}
+                    <svg className="caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
+                  </button>
+                ) : (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    className="main-link"
+                    onMouseEnter={() => {
+                      scheduleClose();
+                    }}
+                  >
+                    {item.label}
+                  </a>
+                )
+              )}
             </nav>
 
             <div className="main-actions">
               <a href="/contact" className="get-started">
-                <span>Get Started</span>
+                <span>Run a 4-week pilot</span>
               </a>
               <button
                 type="button"
