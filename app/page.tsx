@@ -425,6 +425,91 @@ export default function Page() {
         </div>
       </section>
 
+      {/* INSIGHTS — Spine light zone */}
+      <section className="insights-spine zone-light" id="insights">
+        <div className="container">
+          <Reveal stagger={0.08}>
+            {/* Section header */}
+            <div className="insights-header reveal">
+              <div className="insights-header-text">
+                <span className="eyebrow-mono">
+                  <span className="dot" />
+                  Insights
+                </span>
+                <h2 className="display-l insights-headline">
+                  Field notes from the floor.
+                </h2>
+              </div>
+              <a className="insights-all-link" href="/insights">
+                All insights <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            {/* Cards grid */}
+            <div className="insights-grid">
+
+              {/* Card 1 — ESG · CBAM */}
+              <a
+                className="insight-card reveal"
+                href="/insights/cbam-reprices-malaysian-exports-before-2027"
+                aria-label="Read: Why CBAM reprices Malaysian exports before 2027"
+              >
+                <span className="insight-tag">ESG · CBAM</span>
+                <h3 className="insight-title">
+                  Why CBAM reprices Malaysian exports before 2027 — and what the data plumbing actually requires
+                </h3>
+                <p className="insight-dek">
+                  Wiring Scope 1–3 obligations to operational data isn&apos;t a reporting exercise — it&apos;s an engineering problem. We map the pipe.
+                </p>
+                <div className="insight-meta">
+                  <time className="stat" dateTime="2026-05-12">12 May 2026</time>
+                  <span>8 min read</span>
+                </div>
+              </a>
+
+              {/* Card 2 — Factory AI */}
+              <a
+                className="insight-card reveal"
+                href="/insights/retrofitting-1990s-cnc-30-days-of-signals"
+                aria-label="Read: Retrofitting a 1990s CNC"
+              >
+                <span className="insight-tag">Factory AI</span>
+                <h3 className="insight-title">
+                  Retrofitting a 1990s CNC: what 30 days of signals taught us about OEE
+                </h3>
+                <p className="insight-dek">
+                  Non-invasive IIoT on a machine with no ethernet port and a manual log sheet. What the data said — and what the operators already knew.
+                </p>
+                <div className="insight-meta">
+                  <time className="stat" dateTime="2026-04-28">28 Apr 2026</time>
+                  <span>6 min read</span>
+                </div>
+              </a>
+
+              {/* Card 3 — Digital Government */}
+              <a
+                className="insight-card reveal"
+                href="/insights/procurement-grade-ai-checklist-government-buyers"
+                aria-label="Read: The procurement-grade AI checklist government buyers should demand"
+              >
+                <span className="insight-tag">Digital Government</span>
+                <h3 className="insight-title">
+                  The procurement-grade AI checklist government buyers should demand
+                </h3>
+                <p className="insight-dek">
+                  Auditability, accountability, and vendor lock-in — the three dimensions that separate deployable AI from a demo that clears procurement.
+                </p>
+                <div className="insight-meta">
+                  <time className="stat" dateTime="2026-04-09">9 Apr 2026</time>
+                  <span>5 min read</span>
+                </div>
+              </a>
+
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* GEMINI EFFECT */}
       <GeminiEffect />
 

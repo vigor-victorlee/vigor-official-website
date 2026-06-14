@@ -1163,3 +1163,180 @@
     will-change: auto;
   }
 }
+
+/* ==========================================================================
+   INSIGHTS — Spine light zone
+   ========================================================================== */
+
+.insights-spine {
+  padding-block: var(--section-y);
+}
+
+/* ── Section header ── */
+.insights-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.insights-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.insights-header-text .eyebrow-mono {
+  color: var(--violet);
+}
+
+.insights-headline {
+  margin: 0;
+  color: var(--on-paper);
+  max-width: 22ch;
+}
+
+.insights-all-link {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--violet);
+  text-decoration: none;
+  white-space: nowrap;
+  padding-bottom: 2px;
+  border-bottom: 1px solid currentColor;
+  transition: opacity 0.2s ease;
+  flex-shrink: 0;
+  align-self: flex-end;
+  margin-bottom: 0.25rem;
+}
+
+.insights-all-link:hover,
+.insights-all-link:focus-visible {
+  opacity: 0.7;
+}
+
+/* ── Cards grid: 3 columns ── */
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+/* ── Individual card ── */
+.insight-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: var(--paper-1);
+  border: 1px solid var(--hair-paper);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+  padding: clamp(1.5rem, 3vw, 2rem);
+  text-decoration: none;
+  color: inherit;
+  /* GPU-composited lift on hover */
+  will-change: transform, box-shadow;
+  transition:
+    transform 0.22s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    box-shadow 0.22s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.insight-card:hover,
+.insight-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow:
+    var(--shadow-card),
+    0 12px 32px -8px rgba(0, 0, 0, 0.12);
+  outline: none;
+}
+
+.insight-card:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 3px;
+}
+
+/* ── Tag (mono, muted category) ── */
+.insight-tag {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--violet);
+  line-height: 1;
+}
+
+/* ── Title ── */
+.insight-title {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: var(--on-paper);
+  margin: 0;
+  flex-grow: 1;
+}
+
+/* ── Dek ── */
+.insight-dek {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--on-paper-mut);
+  margin: 0;
+}
+
+/* ── Meta line (date + read-time) ── */
+.insight-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  color: var(--on-paper-mut);
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--hair-paper);
+}
+
+/* tabular-nums for dates via .stat */
+.insight-meta .stat {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* ── Responsive: 2 cols at tablet ── */
+@media (max-width: 960px) {
+  .insights-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .insights-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .insights-all-link {
+    align-self: flex-start;
+    margin-bottom: 0;
+  }
+}
+
+/* ── Responsive: 1 col at mobile ── */
+@media (max-width: 599px) {
+  .insights-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .insight-card {
+    transition: none;
+    will-change: auto;
+  }
+}
