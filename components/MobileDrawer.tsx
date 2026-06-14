@@ -67,10 +67,10 @@ export default function MobileDrawer({
         </nav>
 
         <div className="mobile-drawer-cta">
-          <a className="btn btn-primary" href="#contact" onClick={onClose}>
+          <a className="btn btn-primary" href="/contact" onClick={onClose}>
             Start a project
           </a>
-          <a className="btn btn-ghost" href="#industries" onClick={onClose}>
+          <a className="btn btn-ghost" href="/#industries" onClick={onClose}>
             Explore industries
           </a>
         </div>

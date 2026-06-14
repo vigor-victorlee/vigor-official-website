@@ -58,7 +58,7 @@ export default function ContactPage() {
               </div>
               <div className="contact-alt-card">
                 <div className="contact-alt-label">PHONE · WHATSAPP</div>
-                <a href="tel:+60111113198" className="contact-alt-link">
+                <a href="tel:+601111131981" className="contact-alt-link">
                   +60 11-1113 1981
                 </a>
                 <a

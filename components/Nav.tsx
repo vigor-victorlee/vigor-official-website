@@ -168,8 +168,13 @@ export default function Nav() {
           <MobileDrawer
             onClose={() => setDrawerOpen(false)}
             navItems={[
-              { label: "Capabilities", href: "/capabilities" },
-              { label: "Solutions", href: "/solutions" },
+              { label: "Products", href: "/products" },
+              { label: "Manufacturing", href: "/industries/manufacturing" },
+              { label: "Healthcare", href: "/industries/healthcare" },
+              { label: "Digital Government", href: "/industries/government" },
+              { label: "Smart City", href: "/industries/smart-city" },
+              { label: "Retail & F&B", href: "/industries/retail" },
+              { label: "Immersive", href: "/industries/immersive" },
               ...UTILITY_NAV,
             ]}
           />

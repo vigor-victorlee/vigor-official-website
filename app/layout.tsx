@@ -3,7 +3,7 @@ import "./globals.css";
 import "lenis/dist/lenis.css";
 import SmoothScroll from "@/components/SmoothScroll";
 
-const SITE_URL = "https://vigordigital.org";
+const SITE_URL = "https://thevigor.co";
 const SITE_TITLE = "VIGOR — Engineered, not pitched.";
 const SITE_DESCRIPTION =
   "Operator-built deeptech across manufacturing, healthcare, government, smart city, retail, and immersive. AI agents, IIoT, ESG, mobile, firmware, RPA, cloud — engineered, not pitched.";
@@ -41,24 +41,16 @@ export const metadata: Metadata = {
     siteName: "VIGOR Digital",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: [
-      {
-        url: "/assets/vigor-full-logo.svg",
-        width: 1200,
-        height: 630,
-        alt: "VIGOR — Engineered, not pitched.",
-      },
-    ],
+    // og:image is provided by app/opengraph-image.tsx (a real PNG card).
+    // SVG og images don't render in most social cards; the generated PNG does.
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ["/assets/vigor-full-logo.svg"],
   },
-  alternates: {
-    canonical: SITE_URL,
-  },
+  // No global canonical: a root-level canonical forces every page to
+  // canonicalize to the homepage. Each route self-canonicalizes by its URL.
   icons: {
     icon: "/assets/vigor-logomark.svg",
   },

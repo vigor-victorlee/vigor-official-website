@@ -45,7 +45,7 @@ const COLS: { heading: string; links: { label: string; href: string }[] }[] = [
 const CONTACT = [
   { label: "victorlee@vigordigital.org", href: "mailto:victorlee@vigordigital.org" },
   { label: "info@vigordigital.org", href: "mailto:info@vigordigital.org" },
-  { label: "+6011-111 31981", href: "tel:+60111131981" },
+  { label: "+60 11-1113 1981", href: "tel:+601111131981" },
 ];
 
 const SOCIAL = [
