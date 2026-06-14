@@ -27,6 +27,11 @@ export default function Reveal({
     const targets = root.querySelectorAll<HTMLElement>(selector);
     if (!targets.length) return;
 
+    // Respect reduced motion: GSAP bypasses the CSS cascade, so the base.css
+    // media rule can't stop it. Skipping setup leaves .reveal elements at their
+    // natural visible state (no CSS pre-hides them) — content shown, no animation.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const ctx = gsap.context(() => {
       gsap.fromTo(
         targets,
