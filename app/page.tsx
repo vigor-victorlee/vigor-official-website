@@ -1,8 +1,6 @@
 import Nav from "@/components/Nav";
 import GeminiEffect from "@/components/GeminiEffect";
-import AppleCarousel from "@/components/AppleCarousel";
 import Footer from "@/components/Footer";
-import { CAPABILITY_CARDS } from "@/lib/cards";
 import { INDUSTRIES } from "@/lib/industries";
 import TrustMarquee from "@/components/TrustMarquee";
 import Reveal from "@/components/Reveal";
@@ -161,24 +159,146 @@ export default function Page() {
         </section>
       </Reveal>
 
-      {/* CAPABILITIES */}
-      <Reveal stagger={0.05}>
-        <section className="section capabilities" id="capabilities">
-          <div className="container-wide">
-            <div className="section-head reveal">
-              <div className="left">
-                <div className="eyebrow-violet">Capabilities</div>
-                <h2>Across the full stack of the floor.</h2>
-              </div>
-              <div className="right">
-                <p>From the PLC up to the agent. From the sensor to the regulator. We work where engineering credibility actually matters.</p>
-              </div>
+      {/* CAPABILITIES — Spine light zone */}
+      <section className="cap-spine zone-light" id="capabilities">
+        <div className="container">
+          <Reveal stagger={0.06}>
+            <div className="cap-header reveal">
+              <span className="eyebrow-mono">
+                <span className="dot" />
+                Capabilities
+              </span>
+              <h2 className="display-l cap-headline">From the PLC up to the agent.</h2>
+              <p className="cap-lede">
+                From the sensor to the regulator. We work where engineering credibility actually matters.
+              </p>
             </div>
 
-            <AppleCarousel cards={CAPABILITY_CARDS} idPrefix="capability" />
-          </div>
-        </section>
-      </Reveal>
+            <div className="cap-bento">
+              {/* Featured — AI & LLM: spans 2 cols */}
+              <div className="cap-cell cap-cell--featured reveal">
+                <div className="cap-cell-top">
+                  <span className="cap-num">/01</span>
+                  <span className="cap-cat">Intelligence</span>
+                </div>
+                <h3 className="cap-title">AI &amp; LLM Systems</h3>
+                <p className="cap-blurb">Domain-tuned agents for inspection, scheduling, shop-floor decisions. Not chatbots — operators.</p>
+                <ul className="cap-tags">
+                  <li>Frontier agents</li>
+                  <li>Industrial NLP</li>
+                  <li>Operator UX</li>
+                </ul>
+              </div>
+
+              {/* Industrial IoT */}
+              <div className="cap-cell reveal">
+                <div className="cap-cell-top">
+                  <span className="cap-num">/02</span>
+                  <span className="cap-cat">Floor &amp; Data</span>
+                </div>
+                <h3 className="cap-title">Industrial IoT</h3>
+                <p className="cap-blurb">Non-invasive retrofit on legacy machines. CI-grade observability without ripping the floor.</p>
+                <ul className="cap-tags">
+                  <li>Clamp-on hardware</li>
+                  <li>PLC bridging</li>
+                  <li>Edge inference</li>
+                </ul>
+              </div>
+
+              {/* ESG & CBAM — spans 2 rows */}
+              <div className="cap-cell cap-cell--tall reveal">
+                <div className="cap-cell-top">
+                  <span className="cap-num">/03</span>
+                  <span className="cap-cat">Compliance</span>
+                </div>
+                <h3 className="cap-title">ESG &amp; CBAM</h3>
+                <p className="cap-blurb">Auditable carbon and ESG reporting wired to the same data spine. Built for APAC exporters.</p>
+                <ul className="cap-tags">
+                  <li>Scope 1, 2, 3</li>
+                  <li>CBAM-ready</li>
+                  <li>SIRIM / MIDA</li>
+                  <li>Audit trail</li>
+                </ul>
+              </div>
+
+              {/* Integrations */}
+              <div className="cap-cell reveal">
+                <div className="cap-cell-top">
+                  <span className="cap-num">/04</span>
+                  <span className="cap-cat">Floor &amp; Data</span>
+                </div>
+                <h3 className="cap-title">Integrations</h3>
+                <p className="cap-blurb">ERP, MES, PLC, SCADA tied into one queryable plane. We&apos;ve stitched them all.</p>
+                <ul className="cap-tags">
+                  <li>ERP / MES</li>
+                  <li>SCADA</li>
+                  <li>REST + OPC-UA</li>
+                </ul>
+              </div>
+
+              {/* Cloud Infrastructure */}
+              <div className="cap-cell reveal">
+                <div className="cap-cell-top">
+                  <span className="cap-num">/05</span>
+                  <span className="cap-cat">Build</span>
+                </div>
+                <h3 className="cap-title">Cloud Infrastructure</h3>
+                <p className="cap-blurb">Private and hybrid clouds engineered for industrial workloads — not generic SaaS.</p>
+                <ul className="cap-tags">
+                  <li>Private cloud</li>
+                  <li>Hybrid IaaS</li>
+                  <li>Industrial SLA</li>
+                </ul>
+              </div>
+
+              {/* Test Automation */}
+              <div className="cap-cell reveal">
+                <div className="cap-cell-top">
+                  <span className="cap-num">/06</span>
+                  <span className="cap-cat">Build</span>
+                </div>
+                <h3 className="cap-title">Test Automation</h3>
+                <p className="cap-blurb">Quality systems and inspection pipelines that survive shift changes and floor reality.</p>
+                <ul className="cap-tags">
+                  <li>Vision inspection</li>
+                  <li>MES integration</li>
+                  <li>Shift-proof QA</li>
+                </ul>
+              </div>
+
+              {/* Engineering Advisory */}
+              <div className="cap-cell reveal">
+                <div className="cap-cell-top">
+                  <span className="cap-num">/07</span>
+                  <span className="cap-cat">Advisory</span>
+                </div>
+                <h3 className="cap-title">Engineering Advisory</h3>
+                <p className="cap-blurb">Engineer-led, opinionated, short engagements. Recommendations you can ship Monday.</p>
+                <ul className="cap-tags">
+                  <li>Tech audits</li>
+                  <li>Architecture</li>
+                  <li>Stack selection</li>
+                </ul>
+              </div>
+
+              {/* Maintenance & Support */}
+              <div className="cap-cell reveal">
+                <div className="cap-cell-top">
+                  <span className="cap-num">/08</span>
+                  <span className="cap-cat">Support</span>
+                </div>
+                <h3 className="cap-title">Maintenance &amp; Support</h3>
+                <p className="cap-blurb">Long-haul SLAs from the team that built it. No handoff to a managed-service vendor.</p>
+                <ul className="cap-tags">
+                  <li>Long-haul SLA</li>
+                  <li>On-call ops</li>
+                  <li>Patch &amp; iterate</li>
+                </ul>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
 
       {/* PRODUCTS — Spine dark zone */}
       <section className="prod-spine zone-dark" id="products">
