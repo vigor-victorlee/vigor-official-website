@@ -51,12 +51,10 @@ export default function Page() {
       </section>
 
       {/* TRUSTED BY */}
-      <div className="trust-strip" id="trusted">
-        <div className="container-wide">
-          <div className="trust-strip-inner" style={{ flexDirection: "column", gap: 18, alignItems: "stretch" }}>
-            <div className="label" style={{ textAlign: "center" }}>Trusted by · Backed by Malaysia&apos;s innovation infrastructure</div>
-            <TrustMarquee />
-          </div>
+      <div className="trust-spine zone-dark" id="trusted">
+        <div className="container-wide trust-spine-inner">
+          <span className="eyebrow-mono trust-spine-label">Delivered alongside</span>
+          <TrustMarquee />
         </div>
       </div>
 

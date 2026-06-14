@@ -111,3 +111,51 @@
     align-items: flex-start;
   }
 }
+
+/* ==========================================================================
+   TRUST STRIP — Spine dark band (Task 7)
+   Sits flush against the hero (both .zone-dark) — no seam.
+   Matches the "DELIVERED ALONGSIDE" strip proportions from spine.html.
+   ========================================================================== */
+
+.trust-spine {
+  border-top: 1px solid var(--hair-ink);
+  border-bottom: 1px solid var(--hair-ink);
+  padding-block: 28px;
+}
+
+/* Inner row: label left, marquee fills remaining width */
+.trust-spine-inner {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  min-height: 76px;
+}
+
+/* Eyebrow label */
+.trust-spine-label {
+  color: var(--on-ink-dim);
+  letter-spacing: var(--tracking-wide);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Marquee fills remaining width on this strip */
+.trust-spine .marquee {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Responsive: stack label above marquee on narrow screens */
+@media (max-width: 640px) {
+  .trust-spine-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    min-height: unset;
+  }
+
+  .trust-spine .marquee {
+    width: 100%;
+  }
+}
