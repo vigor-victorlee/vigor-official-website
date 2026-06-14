@@ -1,5 +1,4 @@
 import Nav from "@/components/Nav";
-import GeminiEffect from "@/components/GeminiEffect";
 import Footer from "@/components/Footer";
 import { INDUSTRIES } from "@/lib/industries";
 import TrustMarquee from "@/components/TrustMarquee";
@@ -57,157 +56,6 @@ export default function Page() {
           <TrustMarquee />
         </div>
       </div>
-
-      {/* INDUSTRIES — Spine dark section */}
-      <section className="ind-spine zone-dark" id="industries">
-        <div className="container">
-          <div className="ind-header">
-            <span className="eyebrow-mono">
-              <span className="dot" />
-              Industries
-            </span>
-            <h2 className="display-l ind-headline">
-              Six sectors.<br />One engineering practice.
-            </h2>
-            <p className="ind-lede">
-              From hospital floors to factory lines, traffic intersections to F&amp;B counters — we engineer software, hardware, and AI systems where uptime, accuracy, and audit pressure are real.
-            </p>
-          </div>
-
-          <Reveal stagger={0.08}>
-            <div className="ind-grid">
-              {INDUSTRIES.map((industry, i) => (
-                <a
-                  key={industry.slug}
-                  href={`/industries/${industry.slug}`}
-                  className="ind-card reveal"
-                  aria-label={industry.label}
-                >
-                  <span className="ind-card-index eyebrow-mono">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="ind-card-title">{industry.label}</h3>
-                  <p className="ind-card-blurb">{industry.lede.split(". ")[0]}.</p>
-                  <span className="ind-card-arrow" aria-hidden="true">→</span>
-                </a>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* WORK — Spine light zone */}
-      <section className="work-spine zone-light" id="work">
-        <div className="container">
-          <Reveal stagger={0.08}>
-            <div className="work-header reveal">
-              <span className="eyebrow-mono">
-                <span className="dot" />
-                Proof, not promises
-              </span>
-              <h2 className="display-l work-headline">
-                What operators get<br />in the first month.
-              </h2>
-              <a className="work-all-link" href="/work">
-                All case studies <span aria-hidden="true">→</span>
-              </a>
-            </div>
-
-            <div className="work-grid">
-
-              {/* Card 1 — Federal agency permitting backlog */}
-              <article className="work-card reveal">
-                <div className="work-card-tag eyebrow-mono">
-                  A FEDERAL AGENCY · DIGITAL GOVERNMENT
-                </div>
-                <StatBlock
-                  value="−63%"
-                  label="permitting queue cleared, 8 weeks"
-                  accent
-                />
-                <p className="work-card-outcome">
-                  A legacy permit portal replaced with an agent-assisted triage system. Backlog cut by nearly two-thirds before the quarter closed — no additional headcount.
-                </p>
-              </article>
-
-              {/* Card 2 — Dark pull-quote (regional manufacturer) */}
-              <article className="work-card work-card--quote reveal">
-                <div className="work-card-quote-mark" aria-hidden="true">&ldquo;</div>
-                <blockquote className="work-card-quote-body">
-                  The team shipped a working slice in under four weeks. Our quality manager said it was the first time she trusted the numbers coming off the line.
-                </blockquote>
-                <div className="work-card-quote-meta">
-                  <StatBlock value="99.1%" label="line OEE — up from 81%" />
-                  <p className="work-card-attr eyebrow-mono">
-                    — Head of operations, regional manufacturer
-                  </p>
-                </div>
-              </article>
-
-              {/* Card 3 — Regional bank ESG/CBAM compliance */}
-              <article className="work-card reveal">
-                <div className="work-card-tag eyebrow-mono">
-                  A REGIONAL BANK · ESG &amp; CBAM COMPLIANCE
-                </div>
-                <StatBlock
-                  value="14 days"
-                  label="to first auditable Scope 1–3 report"
-                  accent
-                />
-                <p className="work-card-outcome">
-                  An APAC trade-finance institution needed CBAM-ready carbon data before an EU deadline. We wired floor sensors to a reporting spine and delivered an auditor-ready export in two weeks.
-                </p>
-              </article>
-
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ARMS */}
-      <Reveal>
-        <section className="section arms">
-          <div className="container-wide">
-            <div className="section-head reveal">
-              <div className="left">
-                <div className="eyebrow-violet">What we do</div>
-                <h2>Two arms.<br />One operator&apos;s mindset.</h2>
-              </div>
-              <div className="right">
-                <p className="lede">VIGOR is the technology &amp; innovation parent — an advisory practice that builds, and a portfolio of products that ship. Both share one engineering DNA.</p>
-              </div>
-            </div>
-
-            <div className="arms-grid">
-              <article className="arm-card reveal beam-card lift-card">
-                <div className="arm-num">Arm 01 / Advisory &amp; Build</div>
-                <h3>Engineer-led<br />digital transformation.</h3>
-                <p>Short engagements. Opinionated recommendations. We architect, build, and hand over — never indefinite consulting.</p>
-                <ul className="arm-bullets">
-                  <li><Check />Bespoke AI / LLM systems for industrial workflows</li>
-                  <li><Check />Non-invasive IIoT retrofit on legacy machinery</li>
-                  <li><Check />ESG / CBAM compliance architecture</li>
-                  <li><Check />Grant-aligned R&amp;D scoping (SIRIM / MIDA)</li>
-                </ul>
-                <a className="arm-link" href="#contact">Explore services →</a>
-              </article>
-
-              <article className="arm-card reveal beam-card lift-card">
-                <div className="arm-num">Arm 02 / Product portfolio</div>
-                <h3>Operator-built<br />products that ship.</h3>
-                <p>Each product carries the VIGOR foundation — type, motion, iconography, engineering posture — and earns its own accent identity.</p>
-                <ul className="arm-bullets">
-                  <li><Check />Xentr.AI — non-invasive factory operating system</li>
-                  <li><Check />VIGOR ESG — CBAM-native compliance, wired to the floor</li>
-                  <li><Check />Shared data spine across the portfolio</li>
-                  <li><Check />Hybrid endorsed brand — VIGOR endorses, doesn&apos;t lock up</li>
-                </ul>
-                <a className="arm-link" href="#products">Explore products →</a>
-              </article>
-            </div>
-          </div>
-        </section>
-      </Reveal>
 
       {/* CAPABILITIES — Spine light zone */}
       <section className="cap-spine zone-light" id="capabilities">
@@ -345,6 +193,112 @@ export default function Page() {
                   <li>Patch &amp; iterate</li>
                 </ul>
               </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* INDUSTRIES — Spine dark section */}
+      <section className="ind-spine zone-dark" id="industries">
+        <div className="container">
+          <div className="ind-header">
+            <span className="eyebrow-mono">
+              <span className="dot" />
+              Industries
+            </span>
+            <h2 className="display-l ind-headline">
+              Six sectors.<br />One engineering practice.
+            </h2>
+            <p className="ind-lede">
+              From hospital floors to factory lines, traffic intersections to F&amp;B counters — we engineer software, hardware, and AI systems where uptime, accuracy, and audit pressure are real.
+            </p>
+          </div>
+
+          <Reveal stagger={0.08}>
+            <div className="ind-grid">
+              {INDUSTRIES.map((industry, i) => (
+                <a
+                  key={industry.slug}
+                  href={`/industries/${industry.slug}`}
+                  className="ind-card reveal"
+                  aria-label={industry.label}
+                >
+                  <span className="ind-card-index eyebrow-mono">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="ind-card-title">{industry.label}</h3>
+                  <p className="ind-card-blurb">{industry.lede.split(". ")[0]}.</p>
+                  <span className="ind-card-arrow" aria-hidden="true">→</span>
+                </a>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* WORK — Spine light zone */}
+      <section className="work-spine zone-light" id="work">
+        <div className="container">
+          <Reveal stagger={0.08}>
+            <div className="work-header reveal">
+              <span className="eyebrow-mono">
+                <span className="dot" />
+                Proof, not promises
+              </span>
+              <h2 className="display-l work-headline">
+                What operators get<br />in the first month.
+              </h2>
+              <a className="work-all-link" href="/work">
+                All case studies <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div className="work-grid">
+
+              {/* Card 1 — Federal agency permitting backlog */}
+              <article className="work-card reveal">
+                <div className="work-card-tag eyebrow-mono">
+                  A FEDERAL AGENCY · DIGITAL GOVERNMENT
+                </div>
+                <StatBlock
+                  value="−63%"
+                  label="permitting queue cleared, 8 weeks"
+                  accent
+                />
+                <p className="work-card-outcome">
+                  A legacy permit portal replaced with an agent-assisted triage system. Backlog cut by nearly two-thirds before the quarter closed — no additional headcount.
+                </p>
+              </article>
+
+              {/* Card 2 — Dark pull-quote (regional manufacturer) */}
+              <article className="work-card work-card--quote reveal">
+                <div className="work-card-quote-mark" aria-hidden="true">&ldquo;</div>
+                <blockquote className="work-card-quote-body">
+                  The team shipped a working slice in under four weeks. Our quality manager said it was the first time she trusted the numbers coming off the line.
+                </blockquote>
+                <div className="work-card-quote-meta">
+                  <StatBlock value="99.1%" label="line OEE — up from 81%" />
+                  <p className="work-card-attr eyebrow-mono">
+                    — Head of operations, regional manufacturer
+                  </p>
+                </div>
+              </article>
+
+              {/* Card 3 — Regional bank ESG/CBAM compliance */}
+              <article className="work-card reveal">
+                <div className="work-card-tag eyebrow-mono">
+                  A REGIONAL BANK · ESG &amp; CBAM COMPLIANCE
+                </div>
+                <StatBlock
+                  value="14 days"
+                  label="to first auditable Scope 1–3 report"
+                  accent
+                />
+                <p className="work-card-outcome">
+                  An APAC trade-finance institution needed CBAM-ready carbon data before an EU deadline. We wired floor sensors to a reporting spine and delivered an auditor-ready export in two weeks.
+                </p>
+              </article>
+
             </div>
           </Reveal>
         </div>
@@ -510,9 +464,6 @@ export default function Page() {
         </div>
       </section>
 
-      {/* GEMINI EFFECT */}
-      <GeminiEffect />
-
       {/* MANIFESTO — Spine dark */}
       <section className="manifesto-spine zone-dark" id="manifesto">
         <div className="container">
@@ -560,13 +511,5 @@ export default function Page() {
 <Footer />
       <PopupCTA />
     </>
-  );
-}
-
-function Check() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M20 6L9 17l-5-5" />
-    </svg>
   );
 }
