@@ -49,4 +49,7 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important;
     transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  /* GSAP Reveal early-returns under reduced motion and never sets opacity:1,
+     so force .reveal content visible (the global rule starts it at opacity:0). */
+  .reveal { opacity: 1 !important; transform: none !important; }
 }
