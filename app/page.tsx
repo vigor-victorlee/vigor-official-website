@@ -258,36 +258,45 @@ export default function Page() {
       {/* GEMINI EFFECT */}
       <GeminiEffect />
 
-      {/* MANIFESTO */}
-      <Reveal>
-        <section className="section manifesto" id="manifesto">
-          <div className="container-wide">
-            <div className="manifesto-inner reveal">
-              <div className="manifesto-num">01<span className="dot">.</span></div>
-              <div className="manifesto-body">
-                <div className="eyebrow-violet">Engineering posture</div>
-                <p className="quote">Built by manufacturers, <span className="v">not theorists.</span></p>
-                <p className="body">We&apos;ve stood on the floors we now instrument. Our engineers ship code that shipped products before — they know what a wet PLC cabinet looks like at 3am, and what an MES rollback feels like during a tier-1 customer audit. We don&apos;t pitch transformation. We engineer it, hand it over, and stay on call.</p>
-                <p className="manifesto-attr">— VIGOR engineering principles · 2026</p>
+      {/* MANIFESTO — Spine dark */}
+      <section className="manifesto-spine zone-dark" id="manifesto">
+        <div className="container">
+          <Reveal stagger={0.1}>
+            <span className="eyebrow-mono reveal">
+              <span className="dot" />
+              Engineering posture
+            </span>
+            <p className="manifesto-spine-quote display-l reveal">
+              One spine.<br />
+              <span style={{ color: "var(--violet-bright)" }}>Zero middlemen.</span>
+            </p>
+            <p className="manifesto-spine-body reveal">
+              We&apos;ve stood on the floors we now instrument. Our engineers shipped code that shipped products before — they know what a wet PLC cabinet looks like at 3am, and what an MES rollback feels like during a tier-1 customer audit. We don&apos;t pitch transformation. We engineer it, hand it over, and stay on call.
+            </p>
+            <p className="manifesto-spine-attr reveal">— VIGOR engineering principles · 2026</p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* PILOT CTA — Spine dark */}
+      <section className="cta-spine zone-dark" id="contact">
+        <div className="container">
+          <Reveal stagger={0.09}>
+            <div className="cta-spine-panel reveal">
+              <div className="cta-spine-copy">
+                <span className="eyebrow-mono">
+                  <span className="dot" />
+                  Pilot programme
+                </span>
+                <h2 className="cta-spine-headline">Bring a real problem.<br />We&apos;ll architect it live.</h2>
+                <p className="cta-spine-body">No deck, no pitch. One engineer, your data, one call. A 4-week paid pilot ships one working slice to production — or we refund the engagement fee.</p>
+              </div>
+              <div className="cta-spine-actions">
+                <a className="btn btn-primary" href="/contact">Run a 4-week pilot</a>
+                <a className="btn btn-ghost" href="/contact">Talk to an engineer</a>
               </div>
             </div>
-          </div>
-        </section>
-      </Reveal>
-
-      {/* CTA */}
-      <section className="cta-section" id="contact">
-        <div className="container-wide">
-          <div className="cta-panel reveal">
-            <div>
-              <h2>Thirty minutes.<br />Your data. Our engineer.</h2>
-              <p>No deck, no pitch — bring a real problem and we&apos;ll architect the fix on the call. Pilot offer: a 4-week paid engagement, one line, one slice in production.</p>
-            </div>
-            <div className="actions">
-              <a className="btn btn-light" href="/contact">Book a 30-min consultation</a>
-              <a className="btn btn-ghost" href="/about">About Vigor</a>
-            </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
