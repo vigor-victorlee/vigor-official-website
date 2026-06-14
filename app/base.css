@@ -1,0 +1,52 @@
+/* Spine base layer — layout, zones, components, a11y.
+   tokens.css owns html/body/h1-6/.eyebrow/a; do not duplicate those here. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Layout */
+.container { max-width: var(--container); margin-inline: auto; padding-inline: clamp(20px, 5vw, 56px); }
+.section { padding-block: var(--section-y); }
+
+/* Dark / light zones — carry their own background + text color */
+.zone-dark { background: var(--ink-0); color: var(--on-ink); }
+.zone-dark a { color: var(--violet-bright); }
+.zone-light { background: var(--paper-0); color: var(--on-paper); }
+
+/* Display + text helpers (augment, don't replace tokens.css) */
+.display-hero { font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(48px, 7vw, 96px); line-height: .98; letter-spacing: -.035em; text-wrap: balance; }
+h1, h2, h3 { text-wrap: balance; }
+.lede { font-size: var(--text-lg); line-height: 1.5; max-width: 68ch; }
+p { text-wrap: pretty; }
+.stat { font-variant-numeric: tabular-nums; }
+
+/* Mono eyebrow (Spine) — tokens.css .eyebrow is sans; this is the mono variant */
+.eyebrow-mono { font-family: var(--font-mono); font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wider); text-transform: uppercase; font-weight: 500;
+  display: inline-flex; align-items: center; gap: 10px; }
+.eyebrow-mono .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display);
+  font-weight: 600; font-size: 15px; border-radius: var(--r-md); padding: 15px 26px;
+  text-decoration: none; cursor: pointer; border: 1px solid transparent;
+  transition: transform .18s var(--ease-standard), background .18s, border-color .18s, color .18s; }
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--violet); color: #0B0712; }
+.btn-primary:hover { background: var(--violet-bright); color: #0B0712; }
+.btn-ghost { border-color: var(--hair-ink); color: inherit; background: transparent; }
+.zone-light .btn-ghost { border-color: var(--hair-paper); }
+.btn-ghost:hover { border-color: currentColor; }
+
+/* Focus + skip link (a11y) */
+:focus-visible { outline: 2px solid var(--violet-bright); outline-offset: 3px; border-radius: 4px; }
+.skip-link { position: fixed; top: -60px; left: 16px; z-index: var(--z-modal);
+  background: var(--violet); color: #0B0712; padding: 10px 16px; border-radius: var(--r-md);
+  font-family: var(--font-display); font-weight: 600; transition: top .2s; }
+.skip-link:focus { top: 16px; }
+
+/* Reduced motion (audit fix) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
