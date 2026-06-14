@@ -1,10 +1,10 @@
-/* ====== Aceternity-style footer ====== */
+/* ====== Spine footer (dark) ====== */
 .ace-footer {
   position: relative;
   margin-top: 80px;
   padding: 80px 32px 24px;
-  background: linear-gradient(180deg, transparent, rgba(20, 14, 38, 0.4) 30%, rgba(8, 6, 16, 0.85) 100%);
-  border-top: 1px solid var(--border-on-dark);
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--ink-1) 40%, transparent) 30%, color-mix(in srgb, var(--ink-0) 85%, transparent) 100%);
+  border-top: 1px solid var(--hair-ink);
   overflow: hidden;
   isolation: isolate;
 }
@@ -16,11 +16,11 @@
   transform: translateX(-50%);
   width: 80%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(183, 139, 255, 0.4), transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--violet-bright) 40%, transparent), transparent);
 }
 
 .ace-footer-grid {
-  max-width: 1320px;
+  max-width: var(--container);
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1.6fr repeat(4, 1fr) 1.2fr;
@@ -33,14 +33,14 @@
   margin: 0;
   font-size: 14px;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.65);
+  color: var(--on-ink-mut);
   max-width: 36ch;
 }
 .ace-footer-addr {
   font-style: normal;
   font-size: 12.5px;
   line-height: 1.65;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--on-ink-dim);
 }
 .ace-footer-social { display: flex; gap: 10px; }
 .ace-footer-social a {
@@ -50,50 +50,50 @@
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  border: 1px solid var(--border-on-dark);
-  background: rgba(255, 255, 255, 0.03);
-  color: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--hair-ink);
+  background: color-mix(in srgb, var(--on-ink) 3%, transparent);
+  color: var(--on-ink-mut);
   transition: color 200ms ease, border-color 200ms ease, background 200ms ease, transform 200ms ease;
 }
 .ace-footer-social a:hover {
-  color: var(--vigor-white);
-  border-color: rgba(183, 139, 255, 0.5);
-  background: rgba(106, 13, 221, 0.18);
+  color: var(--on-ink);
+  border-color: color-mix(in srgb, var(--violet-bright) 50%, transparent);
+  background: color-mix(in srgb, var(--violet) 18%, transparent);
   transform: translateY(-1px);
 }
 .ace-footer-social svg { width: 14px; height: 14px; }
 
 .ace-footer-col h5 {
   margin: 0 0 14px;
-  font-family: Manrope, sans-serif;
+  font-family: var(--font-display);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.45);
+  color: var(--on-ink-dim);
 }
 .ace-footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .ace-footer-col a {
-  font-family: Manrope, sans-serif;
+  font-family: var(--font-display);
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--on-ink-mut);
   text-decoration: none;
   transition: color 200ms ease;
 }
-.ace-footer-col a:hover { color: #cdb1ff; }
+.ace-footer-col a:hover { color: var(--violet-bright); }
 
 .ace-footer-meta {
-  max-width: 1320px;
+  max-width: var(--container);
   margin: 56px auto 0;
   padding-top: 22px;
-  border-top: 1px solid var(--border-on-dark);
+  border-top: 1px solid var(--hair-ink);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 11px;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--on-ink-dim);
 }
 .ace-footer-accred {
   display: flex;
@@ -104,15 +104,38 @@
 .ace-footer-accred-label {
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.32);
+  color: color-mix(in srgb, var(--on-ink-dim) 80%, transparent);
   margin-right: 4px;
 }
 .ace-footer-accred span:not(.ace-footer-accred-label) {
-  font-family: Manrope, sans-serif;
+  font-family: var(--font-display);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--on-ink-mut);
+}
+
+.ace-footer-legal {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.ace-footer-reg {
+  color: var(--on-ink-dim);
+}
+.ace-footer-legal-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.ace-footer-legal-links a {
+  color: var(--on-ink-dim);
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+.ace-footer-legal-links a:hover {
+  color: var(--violet-bright);
 }
 
 .ace-footer-mark {
@@ -121,11 +144,11 @@
   left: 50%;
   bottom: -38px;
   transform: translateX(-50%);
-  font-family: Manrope, sans-serif;
+  font-family: var(--font-display);
   font-weight: 800;
   font-size: clamp(140px, 18vw, 280px);
   letter-spacing: 0.06em;
-  background: linear-gradient(180deg, rgba(106, 13, 221, 0.18) 0%, transparent 100%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--violet) 18%, transparent) 0%, transparent 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -143,4 +166,5 @@
   .ace-footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
   .ace-footer-brand { grid-column: 1 / -1; }
   .ace-footer-meta { flex-direction: column; align-items: flex-start; }
+  .ace-footer-legal { flex-direction: column; align-items: flex-start; gap: 10px; }
 }

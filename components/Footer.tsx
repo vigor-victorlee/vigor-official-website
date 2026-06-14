@@ -128,8 +128,14 @@ export default function Footer() {
           <span>NCER</span>
           <span>MIDF</span>
         </div>
-        <div className="ace-footer-reg">
-          VIGOR Digital Solution Sdn. Bhd. (1496696D / 202301002777) · © 2026
+        <div className="ace-footer-legal">
+          <div className="ace-footer-reg">
+            VIGOR Digital Solution Sdn. Bhd. (1496696D / 202301002777) · © 2026
+          </div>
+          <nav className="ace-footer-legal-links" aria-label="Legal">
+            <a href="/privacy">Privacy policy</a>
+            <a href="/terms">Terms of service</a>
+          </nav>
         </div>
       </div>
 
