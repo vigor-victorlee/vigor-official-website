@@ -15,6 +15,8 @@
 /* Display + text helpers (augment, don't replace tokens.css) */
 .display-hero { font-family: var(--font-display); font-weight: 700;
   font-size: clamp(48px, 7vw, 96px); line-height: .98; letter-spacing: -.035em; text-wrap: balance; }
+.display-l { font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(32px, 4vw, 52px); line-height: 1.05; letter-spacing: -.025em; text-wrap: balance; }
 h1, h2, h3 { text-wrap: balance; }
 .lede { font-size: var(--text-lg); line-height: 1.5; max-width: 68ch; }
 p { text-wrap: pretty; }

@@ -1,4 +1,15 @@
-import type { CarouselCard } from "@/components/AppleCarousel";
+import type { ReactNode } from "react";
+
+export type CarouselCard = {
+  num: string;
+  category: string;
+  title: string;
+  description: string;
+  body?: ReactNode;
+  icon?: ReactNode;
+  gradient?: string;
+  image?: string;
+};
 
 const VIOLET_GRADIENT = "linear-gradient(180deg, #1a0e2e 0%, #0a0613 100%)";
 const VIOLET_BLUE = "linear-gradient(180deg, #1a1a3a 0%, #0a0a18 100%)";

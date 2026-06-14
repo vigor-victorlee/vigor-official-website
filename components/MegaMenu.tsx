@@ -30,7 +30,7 @@ export default function MegaMenu({
             fontSize: 13,
             fontWeight: 700,
             letterSpacing: "0.06em",
-            color: "var(--vigor-violet-400, #b78bff)",
+            color: "var(--violet-bright)",
             textDecoration: "none",
             whiteSpace: "nowrap",
           }}
@@ -74,7 +74,7 @@ export default function MegaMenu({
                         letterSpacing: "0.12em",
                         padding: "2px 6px",
                         borderRadius: 4,
-                        background: "rgba(106, 13, 221, 0.22)",
+                        background: "var(--accent-ghost)",
                         color: "#cdb1ff",
                       }}
                     >
