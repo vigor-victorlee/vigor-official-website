@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import { INDUSTRIES } from "@/lib/industries";
 import TrustMarquee from "@/components/TrustMarquee";
 import Reveal from "@/components/Reveal";
-import Projects from "@/components/Projects";
+import StatBlock from "@/components/StatBlock";
 import PopupCTA from "@/components/PopupCTA";
 import InstrumentPanel from "@/components/InstrumentPanel";
 
@@ -96,23 +96,73 @@ export default function Page() {
         </div>
       </section>
 
-      {/* PROJECTS */}
-      <Reveal stagger={0.04}>
-        <section className="section projects-section" id="projects">
-          <div className="container-wide">
-            <div className="section-head reveal">
-              <div className="left">
-                <div className="eyebrow-violet">Selected projects</div>
-                <h2>What we&apos;ve shipped.</h2>
-              </div>
-              <div className="right">
-                <p className="lede">A snapshot of the work — across superapps, AI agents, IoT hardware, firmware, RPA, and cloud transformation. Filter by domain or scroll the wall.</p>
-              </div>
+      {/* WORK — Spine light zone */}
+      <section className="work-spine zone-light" id="work">
+        <div className="container">
+          <Reveal stagger={0.08}>
+            <div className="work-header reveal">
+              <span className="eyebrow-mono">
+                <span className="dot" />
+                Proof, not promises
+              </span>
+              <h2 className="display-l work-headline">
+                What operators get<br />in the first month.
+              </h2>
+              <a className="work-all-link" href="/work">
+                All case studies <span aria-hidden="true">→</span>
+              </a>
             </div>
-            <Projects />
-          </div>
-        </section>
-      </Reveal>
+
+            <div className="work-grid">
+
+              {/* Card 1 — Federal agency permitting backlog */}
+              <article className="work-card reveal">
+                <div className="work-card-tag eyebrow-mono">
+                  A FEDERAL AGENCY · DIGITAL GOVERNMENT
+                </div>
+                <StatBlock
+                  value="−63%"
+                  label="permitting queue cleared, 8 weeks"
+                  accent
+                />
+                <p className="work-card-outcome">
+                  A legacy permit portal replaced with an agent-assisted triage system. Backlog cut by nearly two-thirds before the quarter closed — no additional headcount.
+                </p>
+              </article>
+
+              {/* Card 2 — Dark pull-quote (regional manufacturer) */}
+              <article className="work-card work-card--quote reveal">
+                <div className="work-card-quote-mark" aria-hidden="true">&ldquo;</div>
+                <blockquote className="work-card-quote-body">
+                  The team shipped a working slice in under four weeks. Our quality manager said it was the first time she trusted the numbers coming off the line.
+                </blockquote>
+                <div className="work-card-quote-meta">
+                  <StatBlock value="99.1%" label="line OEE — up from 81%" />
+                  <p className="work-card-attr eyebrow-mono">
+                    — Head of operations, regional manufacturer
+                  </p>
+                </div>
+              </article>
+
+              {/* Card 3 — Regional bank ESG/CBAM compliance */}
+              <article className="work-card reveal">
+                <div className="work-card-tag eyebrow-mono">
+                  A REGIONAL BANK · ESG &amp; CBAM COMPLIANCE
+                </div>
+                <StatBlock
+                  value="14 days"
+                  label="to first auditable Scope 1–3 report"
+                  accent
+                />
+                <p className="work-card-outcome">
+                  An APAC trade-finance institution needed CBAM-ready carbon data before an EU deadline. We wired floor sensors to a reporting spine and delivered an auditor-ready export in two weeks.
+                </p>
+              </article>
+
+            </div>
+          </Reveal>
+        </div>
+      </section>
 
       {/* ARMS */}
       <Reveal>

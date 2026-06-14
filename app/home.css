@@ -950,3 +950,216 @@
     will-change: auto;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   WORK / CASE-STUDIES TEASER — light zone
+   ═══════════════════════════════════════════════════════════════ */
+
+.work-spine {
+  padding-block: var(--section-y);
+}
+
+/* ── Section header ── */
+.work-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1.5rem 3rem;
+  margin-block-end: clamp(2.5rem, 5vw, 4rem);
+}
+
+.work-headline {
+  flex: 1 1 18rem;
+  color: var(--on-paper);
+  margin: 0;
+}
+
+.work-all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--violet);
+  text-decoration: none;
+  white-space: nowrap;
+  padding-block-end: 0.2em;
+  border-bottom: 1px solid var(--violet);
+  transition: color 0.18s, border-color 0.18s;
+  margin-block-start: auto; /* align to baseline of headline */
+  align-self: flex-end;
+}
+
+.work-all-link:hover,
+.work-all-link:focus-visible {
+  color: var(--violet-bright);
+  border-color: var(--violet-bright);
+}
+
+/* ── 3-card grid ── */
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+/* ── Light card base ── */
+.work-card {
+  background: var(--paper-1);
+  border: 1px solid var(--hair-paper);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+  padding: clamp(1.5rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  transition: box-shadow 0.22s, transform 0.22s;
+  will-change: transform;
+}
+
+.work-card:hover {
+  box-shadow: 0 8px 32px hsl(0 0% 0% / 0.12);
+  transform: translateY(-3px);
+}
+
+.work-card-tag {
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  color: var(--on-paper-mut);
+  line-height: 1.4;
+}
+
+.work-card-outcome {
+  font-size: clamp(0.875rem, 1.1vw, 0.9375rem);
+  line-height: 1.65;
+  color: var(--on-paper-mut);
+  margin: 0;
+  margin-block-start: auto; /* push to bottom */
+}
+
+/* ── Dark pull-quote card variant ── */
+.work-card--quote {
+  background: var(--ink-0);
+  border-color: transparent;
+  color: var(--on-ink);
+}
+
+.work-card--quote:hover {
+  box-shadow: 0 8px 32px hsl(0 0% 0% / 0.35);
+}
+
+.work-card-quote-mark {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 7vw, 6rem);
+  line-height: 0.8;
+  color: var(--violet);
+  user-select: none;
+  margin-block-end: -0.25rem;
+}
+
+.work-card-quote-body {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.6vw, 1.1875rem);
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: var(--on-ink);
+  margin: 0;
+  quotes: none;
+  flex: 1 1 auto;
+}
+
+.work-card-quote-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-block-start: auto;
+  padding-block-start: 1.25rem;
+  border-top: 1px solid hsl(0 0% 100% / 0.1);
+}
+
+/* On dark card, StatBlock values use on-ink colours */
+.work-card--quote .statblock-value {
+  color: var(--violet-bright);
+}
+
+.work-card--quote .statblock-label {
+  color: var(--on-ink-mut);
+}
+
+.work-card-attr {
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  color: var(--on-ink-mut);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ── StatBlock ── */
+.statblock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.statblock-value {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 5vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-paper);
+}
+
+.statblock-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--on-paper-mut);
+  line-height: 1.4;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .work-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .work-card--quote {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 599px) {
+  .work-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .work-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .work-card--quote {
+    grid-column: auto;
+  }
+
+  .statblock-value {
+    font-size: clamp(2.25rem, 10vw, 3rem);
+  }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .work-card {
+    transition: none;
+    will-change: auto;
+  }
+}
