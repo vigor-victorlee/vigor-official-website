@@ -14,7 +14,7 @@
   /* ----- BASE PALETTE — from 2025 Brand Guidelines §3.1 / §3.2 -------------- */
 
   /* Primary */
-  --vigor-violet:        #6A0DDD;  /* signature — the differentiator */
+  --vigor-violet:        #6D5BFF;  /* desaturated off the AI-gradient (was #6A0DDD) */
   --vigor-dark-purple:   #482683;  /* print-safe substitute for the gradient */
   --vigor-black:         #000000;
 
@@ -42,32 +42,32 @@
   /* ----- SEMANTIC ROLES ---------------------------------------------------- */
 
   /* Backgrounds */
-  --bg-canvas:           var(--vigor-white);
+  --bg-canvas:           #F7F6F2;   /* warm paper */
   --bg-canvas-inverse:   var(--vigor-black);
-  --bg-surface:          var(--vigor-white);
-  --bg-surface-muted:    var(--vigor-nickel-100);
-  --bg-surface-inverse:  #0B0A10;        /* near-black, slightly warmed */
-  --bg-elevated:         var(--vigor-white);
+  --bg-surface:          #FFFFFF;
+  --bg-surface-muted:   #EFEDE6;
+  --bg-surface-inverse: #0E0B16;   /* ink-0 */
+  --bg-elevated:        #FFFFFF;
   --bg-accent:           var(--vigor-violet);
   --bg-accent-muted:     var(--vigor-violet-100);
 
   /* Text */
-  --fg-default:          var(--vigor-black);
-  --fg-muted:            var(--vigor-nickel-700);
+  --fg-default:         #16131D;   /* ink (was pure black) */
+  --fg-muted:           #5C5668;
   --fg-subtle:           var(--vigor-nickel-500);
   --fg-on-violet:        var(--vigor-white);
-  --fg-on-dark:          var(--vigor-white);
-  --fg-on-dark-muted:    rgba(255,255,255,0.68);
-  --fg-on-dark-subtle:   rgba(255,255,255,0.42);
+  --fg-on-dark:         #F2EFFA;
+  --fg-on-dark-muted:   #A49DBE;
+  --fg-on-dark-subtle:  #6E6685;
   --fg-accent:           var(--vigor-violet);
   --fg-link:             var(--vigor-violet);
   --fg-link-hover:       var(--vigor-violet-700);
 
   /* Borders */
-  --border-hairline:     var(--vigor-nickel-200);
+  --border-hairline:    rgba(20,17,29,.12);
   --border-default:      var(--vigor-nickel-300);
   --border-strong:       var(--vigor-nickel-500);
-  --border-on-dark:      rgba(255,255,255,0.12);
+  --border-on-dark:     rgba(255,255,255,.10);
   --border-accent:       var(--vigor-violet);
 
   /* Status — compatible with violet brand (not brand-prescribed) */
@@ -111,12 +111,7 @@
 
   /* ----- TYPE: FAMILY + WEIGHTS ------------------------------------------- */
 
-  --font-sans:           "Manrope", -apple-system, BlinkMacSystemFont,
-                         "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell,
-                         "Helvetica Neue", sans-serif;
-  --font-display:        var(--font-sans);   /* same family, heavier weights */
-  --font-mono:           "JetBrains Mono", "SFMono-Regular", Consolas,
-                         "Liberation Mono", Menlo, monospace;
+  --font-sans:           var(--font-display), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
 
   --weight-extralight:   200;
   --weight-light:        300;
@@ -211,6 +206,26 @@
   --container-wide:  1440px;
   --gutter:          24px;
   --gutter-lg:       40px;
+
+  /* ----- SPINE additions (2026 revamp) ----------------------------------- */
+  --vigor-violet-bright:#8B7BFF;   /* violet on dark zones */
+  --accent-ghost:       rgba(123,107,255,.14);
+  --signal:             #4D9FFF;   /* live-data viz only */
+  --bg-ink-1:#15111F; --bg-ink-2:#1C1726;
+  --shadow-card:0 1px 2px rgba(20,17,29,.04), 0 14px 34px rgba(20,17,29,.08);
+  --section-y:clamp(72px,10vw,132px);
+  --z-nav:100; --z-overlay:200; --z-modal:300;
+  /* Spine-named aliases so new section CSS can use Spine vocabulary
+     (they point at the existing tokens — one source of truth) */
+  --ink-0:var(--bg-surface-inverse); --ink-1:var(--bg-ink-1); --ink-2:var(--bg-ink-2);
+  --on-ink:var(--fg-on-dark); --on-ink-mut:var(--fg-on-dark-muted); --on-ink-dim:var(--fg-on-dark-subtle);
+  --hair-ink:var(--border-on-dark);
+  --paper-0:var(--bg-canvas); --paper-1:var(--bg-surface); --paper-2:var(--bg-surface-muted);
+  --on-paper:var(--fg-default); --on-paper-mut:var(--fg-muted);
+  --hair-paper:var(--border-hairline);
+  --violet:var(--vigor-violet); --violet-bright:var(--vigor-violet-bright);
+  --r-sm:var(--radius-sm); --r-md:var(--radius-md); --r-lg:var(--radius-lg); --r-pill:var(--radius-pill);
+  --container:var(--container-max);
 }
 
 /* ============================================================================
